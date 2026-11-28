@@ -100,6 +100,22 @@ def test_day06():
     assert puzzle.area_of_the_region() == 44202
 
 
+def test_day07_samples():
+    from aoc2018.day07.d07 import TheSumOfItsParts
+
+    test = TheSumOfItsParts("./python/aoc2018/day07/sample1.txt")
+    assert test.simple_order() == "CABDFE"
+    assert test.multi_worker_completion_time(2, 0) == 15
+
+
+def test_day07():
+    from aoc2018.day07.d07 import TheSumOfItsParts
+
+    puzzle = TheSumOfItsParts(f"{input_folder}/aoc2018_day07.txt")
+    assert puzzle.simple_order() == "AHJDBEMNFQUPVXGCTYLWZKSROI"
+    assert puzzle.multi_worker_completion_time() == 1031
+
+
 def test_day13_samples():
     from aoc2018.day13.d13 import MineCartMadness
 

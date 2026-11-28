@@ -61,6 +61,14 @@ The ad-hoc approach can solve part 2 as well, but if you limit the search to the
 The input coordinates are defined in the way that the boundaries of the bounding box are far enough from the region of interest, ensuring that all relevant points are included within the bounding box.
 
 ## Day 7: [The Sum of Its Parts](https://adventofcode.com/2018/day/7) &rarr; [Solution](./day07/d07.py)
+We have a list of before-after dependencies between steps.\
+Altogether, they define a partial order of the steps.\
+When multiple steps are possible, we pick the one that comes first alphabetically.\
+In part 1, we need to find the order of steps that satisfies all dependencies.\
+In part 2, we need to determine the time it takes for multiple workers to complete all steps, considering that each step takes a certain amount of time and workers can work in parallel.\
+My implementation was to use sets to keep track of remaining and possible steps, and then select the next step based on the alphabetical order.\
+For part 2, I used a dictionary to keep track of the workers and their current tasks, updating the time and assigning new tasks as workers became available.
+
 ## Day 8: [Memory Maneuver](https://adventofcode.com/2018/day/8) &rarr; [Solution](./day08/d08.py)
 ## Day 9: [Marble Mania](https://adventofcode.com/2018/day/9) &rarr; [Solution](./day09/d09.py)
 ## Day 10: [The Stars Align](https://adventofcode.com/2018/day/10) &rarr; [Solution](./day10/d10.py)
