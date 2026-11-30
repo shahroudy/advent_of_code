@@ -132,6 +132,31 @@ def test_day08():
     assert puzzle.root_value == 34348
 
 
+def test_day09_samples():
+    from python.aoc2018.day09.d09 import MarbleMania
+
+    test = MarbleMania("./python/aoc2018/day09/sample1.txt")
+    assert test.winning_score() == 32
+    test = MarbleMania("./python/aoc2018/day09/sample2.txt")
+    assert test.winning_score() == 8317
+    test = MarbleMania("./python/aoc2018/day09/sample3.txt")
+    assert test.winning_score() == 146373
+    test = MarbleMania("./python/aoc2018/day09/sample4.txt")
+    assert test.winning_score() == 2764
+    test = MarbleMania("./python/aoc2018/day09/sample5.txt")
+    assert test.winning_score() == 54718
+    test = MarbleMania("./python/aoc2018/day09/sample6.txt")
+    assert test.winning_score() == 37305
+
+
+def test_day09():
+    from python.aoc2018.day09.d09 import MarbleMania
+
+    puzzle = MarbleMania(f"{input_folder}/aoc2018_day09.txt")
+    assert puzzle.winning_score() == 398371
+    assert puzzle.winning_score(last_marble_factor=100) == 3212830280
+
+
 def test_day13_samples():
     from aoc2018.day13.d13 import MineCartMadness
 

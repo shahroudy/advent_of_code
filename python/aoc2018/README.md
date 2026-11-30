@@ -84,6 +84,15 @@ This puzzle is mainly about parsing such tree and find two values:
 The trick here is to recursively parse the tree, keeping track of child nodes and metadata entries for each node.
 
 ## Day 9: [Marble Mania](https://adventofcode.com/2018/day/9) &rarr; [Solution](./day09/d09.py)
+We have a game.\
+Elves put marbles into a circle following specific rules.\
+The operations are adding new marbles to the second space clockwise from the current marble, and removing marbles from the seventh space counter-clockwise when certain conditions are met.\
+And finally find the winning score of the game.\
+As the structure of the circle suggests, we need a doubly-linked-list to efficiently perform the insertions and removals at specific positions.\
+And fortunately, Python's `collections.deque` provides an efficient way to implement a doubly-linked list.\
+One can `append` and `pop` elements from both ends of the deque efficiently, plus rotate the deque to simulate the "current" marble concept.\
+At first I implemented this using two dictionaries to simulate the linked list, one to keep the next pointers and one to keep the previous pointers; but the `deque` approach turned out to be much simpler and more efficient.
+
 ## Day 10: [The Stars Align](https://adventofcode.com/2018/day/10) &rarr; [Solution](./day10/d10.py)
 ## Day 11: [Chronal Charge](https://adventofcode.com/2018/day/11) &rarr; [Solution](./day11/d11.py)
 ## Day 12: [Subterranean Sustainability](https://adventofcode.com/2018/day/12) &rarr; [Solution](./day12/d12.py)
