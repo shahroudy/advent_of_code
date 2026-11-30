@@ -70,6 +70,19 @@ My implementation was to use sets to keep track of remaining and possible steps,
 For part 2, I used a dictionary to keep track of the workers and their current tasks, updating the time and assigning new tasks as workers became available.
 
 ## Day 8: [Memory Maneuver](https://adventofcode.com/2018/day/8) &rarr; [Solution](./day08/d08.py)
+We are provided with a serialized tree structure in the input.\
+Each node is represented by:
+* Number of child nodes
+* Number of metadata entries
+* Serialized child nodes
+* Metadata entries
+
+This puzzle is mainly about parsing such tree and find two values:
+* Part 1: Sum of all metadata entries
+* Part 2: Value of the root node (calculated based on the values of its child nodes and metadata entries)
+
+The trick here is to recursively parse the tree, keeping track of child nodes and metadata entries for each node.
+
 ## Day 9: [Marble Mania](https://adventofcode.com/2018/day/9) &rarr; [Solution](./day09/d09.py)
 ## Day 10: [The Stars Align](https://adventofcode.com/2018/day/10) &rarr; [Solution](./day10/d10.py)
 ## Day 11: [Chronal Charge](https://adventofcode.com/2018/day/11) &rarr; [Solution](./day11/d11.py)

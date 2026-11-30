@@ -116,6 +116,22 @@ def test_day07():
     assert puzzle.multi_worker_completion_time() == 1031
 
 
+def test_day08_samples():
+    from python.aoc2018.day08.d08 import MemoryManeuver
+
+    test = MemoryManeuver("./python/aoc2018/day08/sample1.txt")
+    assert test.metadata_sum == 138
+    assert test.root_value == 66
+
+
+def test_day08():
+    from python.aoc2018.day08.d08 import MemoryManeuver
+
+    puzzle = MemoryManeuver(f"{input_folder}/aoc2018_day08.txt")
+    assert puzzle.metadata_sum == 42768
+    assert puzzle.root_value == 34348
+
+
 def test_day13_samples():
     from aoc2018.day13.d13 import MineCartMadness
 
