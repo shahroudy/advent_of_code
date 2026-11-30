@@ -65,6 +65,9 @@ class ExRange:
             self.ranges = [range(*args)]
         self._merge_ranges()
 
+    def __iter__(self):
+        return iter(self.ranges)
+
     def __contains__(self, item):
         if len(self.ranges) == 0 or item < self.ranges[0].start or item >= self.ranges[-1].stop:
             return False

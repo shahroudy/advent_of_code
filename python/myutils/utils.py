@@ -11,22 +11,6 @@ def multiply(elements):
     return reduce(operator.mul, elements, 1)
 
 
-def process(text: str):
-    lines = text.splitlines()
-    inp = []
-
-    # inp = [tuple(map(int, re.split(r"\D", line))) for line in lines]
-
-    # line_re = re.compile(r"(\d+)\s*(\d+):(\d+).*")
-    for line in lines:
-        # parts = line_re.match(line).groups()
-        parts = re.split(r"-, ", line)
-        # a = parts[0].strip().split(" ")
-        # a = list(map(int, re.findall(r"\d+", parts[0])))
-        inp.append(parts)
-    return inp
-
-
 def recursive_split(text, separators, strip=True):
     if strip:
         text = text.strip()
@@ -202,6 +186,22 @@ def save_image(point_groups, board=[], filename="output.png"):
             img[p.y - miny, p.x - minx] = color
     image = Image.fromarray(img, mode="RGB")
     image.save(filename)
+
+
+def process(text: str):
+    lines = text.splitlines()
+    inp = []
+
+    # inp = [tuple(map(int, re.split(r"\D", line))) for line in lines]
+
+    # line_re = re.compile(r"(\d+)\s*(\d+):(\d+).*")
+    for line in lines:
+        # parts = line_re.match(line).groups()
+        parts = re.split(r"-, ", line)
+        # a = parts[0].strip().split(" ")
+        # a = list(map(int, re.findall(r"\d+", parts[0])))
+        inp.append(parts)
+    return inp
 
 
 # Example usage

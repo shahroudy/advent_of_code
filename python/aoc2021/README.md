@@ -381,8 +381,7 @@ The brute-force simulation of all cubes is tractable for part 1, but not for par
 * First of all, coordinate compression is needed to reduce the size of the 3D space.
 * We cannot solve the whole part 2 problem in one step of coordinate compression, due to the computational complexity.
   * So we need further simplifications of the problem.
-  * From top to bottom, we can process the "on" commands only, and for each command, we can find the overlapping cuboids on all the upcoming steps, and subtract them from the current
-    region. The volume of the remaining cuboids can be added to the total "on" cubes.
+  * From top to bottom, we can process the "on" commands only, and for each command, we can find the overlapping cuboids on all the upcoming steps, and subtract them from the current region. The volume of the remaining cuboids can be added to the total "on" cubes.
   * To handle the subtraction of overlapping cuboids, I added a voxel3d class to my utility libraries.
 
 ## Day 23: [Amphipod](https://adventofcode.com/2021/day/23) &rarr; [Solution](./day23/d23.py)

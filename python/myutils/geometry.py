@@ -159,7 +159,7 @@ class Point:
             self.x, self.y = qx, qy
 
     def normalize(self) -> "Point":
-        return Point(sign(self.x), sign(self.y))
+        return Point(int(sign(self.x)), int(sign(self.y)))
 
     def area(self, other: "Point", inclusive=False) -> int:
         return prod(abs(a - b) + int(inclusive) for a, b in zip(self.tuple, other.tuple))
@@ -288,6 +288,9 @@ class Point3D:
 
     def nx(self) -> List["Point3D"]:
         return [Point3D(self.x + dx, self.y + dy, self.z + dz) for dx, dy, dz in MASKX3D]
+
+    def normalize(self) -> "Point3D":
+        return Point3D(int(sign(self.x)), int(sign(self.y)), int(sign(self.z)))
 
     def volume(self, other: "Point3D", inclusive=False) -> int:
         return prod(abs(a - b) + int(inclusive) for a, b in zip(self.tuple, other.tuple))
@@ -461,6 +464,9 @@ class Point4D:
             Point4D(self.x + dx, self.y + dy, self.z + dz, self.w + dw)
             for dx, dy, dz, dw in MASK625
         ]
+
+    def normalize(self) -> "Point4D":
+        return Point4D(int(sign(self.x)), int(sign(self.y)), int(sign(self.z)), int(sign(self.w)))
 
     def volume(self, other: "Point4D", inclusive=False) -> int:
         return prod(abs(a - b) + int(inclusive) for a, b in zip(self.tuple, other.tuple))
