@@ -30,3 +30,4 @@ python3 d01.py
 ## [Advent of Code 2023 Solutions](./python/aoc2023/README.md)
 ## [Advent of Code 2024 Solutions](./python/aoc2024/README.md)
 ## [Advent of Code 2025 Solutions](./python/aoc2025/README.md)
+## [Advent of Code 2026 Solutions](./python/aoc2026/README.md)
