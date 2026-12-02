@@ -21,4 +21,4 @@ lark
 bcrypt
 kanjize
 Pillow
-pulp
+pulp[cbc]>=4.3.1

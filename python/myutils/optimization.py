@@ -52,7 +52,7 @@ def solve_int_ls_min_sum(A, b):
     prob = pulp.LpProblem("Find_x", pulp.LpMinimize)
 
     # Create integer variables x_j >= 0
-    x = [pulp.LpVariable(f"x_{j}", lowBound=0, cat="Integer") for j in range(n)]
+    x = [prob.add_variable(f"x_{j}", lowBound=0, cat="Integer") for j in range(n)]
 
     # Objective: minimize sum(x_j)
     prob += pulp.lpSum(x)
@@ -61,14 +61,9 @@ def solve_int_ls_min_sum(A, b):
     for i in range(m):
         prob += pulp.lpSum(A[i, j] * x[j] for j in range(n)) == b[i]
 
-    # Solve
-    prob.solve(pulp.PULP_CBC_CMD(msg=False))
+    solve_stats = prob.solve(pulp.COIN_CMD(msg=False))
 
-    # Check status
-    # print("Status:", pulp.LpStatus[prob.status])
-
-    if pulp.LpStatus[prob.status] == "Optimal":
+    if solve_stats.status_str == "Optimal":
         x_sol = np.array([v.value() for v in x], dtype=float)
         return x_sol.sum()
-    else:
-        raise ValueError("No integer solution found")
+    raise ValueError(f"No integer solution found: {solve_stats.status_str}")
