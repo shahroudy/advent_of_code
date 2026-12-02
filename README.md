@@ -9,15 +9,31 @@ To be able to run the scripts, you may need to install the provided code as a pa
 cd advent_of_code/python
 python3 -m pip install -e .
 ```
-And set an environment variable `aoc_inputs` to point to the folder where you have stored your
-input files.\
-Each input file should be named `aocYYYY_dayDD.txt`, e.g. `aoc2015_day01.txt`.
 
 Then you need to `cd` to each folder and run the scripts from there, e.g.
 ```
 cd aoc2015/day01
 python3 d01.py
 ```
+
+### PyTest Setup
+Set the `aoc_inputs` environment variable to the root Advent of Code data folder. Organize that
+folder by year, with each year containing both its input and answer files:
+
+```text
+<aoc_inputs>/
+├── 2015/
+│   ├── aoc2015_day01.txt
+│   └── aoc2015_day01.json
+└── 2026/
+    ├── aoc2026_day01.txt
+    └── aoc2026_day01.json
+```
+
+Each answer file must contain a non-empty JSON array in part order, for example `[12, 345]`.
+Use a nested array when one part itself has a structured result, such as a coordinate pair.
+
+The sample tests always run. Private-input tests are skipped when `aoc_inputs` is not configured.
 
 ## [Advent of Code 2015 Solutions](./python/aoc2015/README.md)
 ## [Advent of Code 2016 Solutions](./python/aoc2016/README.md)

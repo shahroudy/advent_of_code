@@ -1,8 +1,3 @@
-import os
-
-input_folder = os.environ.get("aoc_inputs")
-
-
 def test_day01_samples():
     from aoc2016.day01.d01 import NoTimeforATaxicab
 
@@ -16,12 +11,12 @@ def test_day01_samples():
     assert test.distance_of_first_revisited_position() == 4
 
 
-def test_day01():
+def test_day01(private_aoc):
     from aoc2016.day01.d01 import NoTimeforATaxicab
 
-    puzzle = NoTimeforATaxicab(f"{input_folder}/aoc2016_day01.txt")
-    assert puzzle.distance_of_final_position() == 242
-    assert puzzle.distance_of_first_revisited_position() == 150
+    puzzle = NoTimeforATaxicab(private_aoc.input_file)
+    assert puzzle.distance_of_final_position() == private_aoc.answer(1)
+    assert puzzle.distance_of_first_revisited_position() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -32,12 +27,12 @@ def test_day02_samples():
     assert test.key_in("./python/aoc2016/day02/keypad2.txt") == "5DB3"
 
 
-def test_day02():
+def test_day02(private_aoc):
     from aoc2016.day02.d02 import BathroomSecurity
 
-    puzzle = BathroomSecurity(f"{input_folder}/aoc2016_day02.txt")
-    assert puzzle.key_in("./python/aoc2016/day02/keypad1.txt") == "33444"
-    assert puzzle.key_in("./python/aoc2016/day02/keypad2.txt") == "446A6"
+    puzzle = BathroomSecurity(private_aoc.input_file)
+    assert puzzle.key_in("./python/aoc2016/day02/keypad1.txt") == private_aoc.answer(1)
+    assert puzzle.key_in("./python/aoc2016/day02/keypad2.txt") == private_aoc.answer(2)
 
 
 def test_day03_samples():
@@ -48,12 +43,12 @@ def test_day03_samples():
     assert test.sum_possible_vertical() == 3
 
 
-def test_day03():
+def test_day03(private_aoc):
     from aoc2016.day03.d03 import SquaresWithThreeSides
 
-    puzzle = SquaresWithThreeSides(f"{input_folder}/aoc2016_day03.txt")
-    assert puzzle.sum_possible_horizontal() == 993
-    assert puzzle.sum_possible_vertical() == 1849
+    puzzle = SquaresWithThreeSides(private_aoc.input_file)
+    assert puzzle.sum_possible_horizontal() == private_aoc.answer(1)
+    assert puzzle.sum_possible_vertical() == private_aoc.answer(2)
 
 
 def test_day04_samples():
@@ -64,12 +59,12 @@ def test_day04_samples():
     assert test.decrypt("qzmt-zixmtkozy-ivhz", 343) == "very encrypted name"
 
 
-def test_day04():
+def test_day04(private_aoc):
     from aoc2016.day04.d04 import SecurityThroughObscurity
 
-    puzzle = SecurityThroughObscurity(f"{input_folder}/aoc2016_day04.txt")
-    assert puzzle.sum_of_real_sector_ids() == 245102
-    assert puzzle.sector_id_of_northpole_storage() == 324
+    puzzle = SecurityThroughObscurity(private_aoc.input_file)
+    assert puzzle.sum_of_real_sector_ids() == private_aoc.answer(1)
+    assert puzzle.sector_id_of_northpole_storage() == private_aoc.answer(2)
 
 
 def test_day05_samples():
@@ -80,12 +75,12 @@ def test_day05_samples():
     assert test.second_password == "05ace8e3"
 
 
-def test_day05():
+def test_day05(private_aoc):
     from aoc2016.day05.d05 import HowAboutANiceGameOfChess
 
-    puzzle = HowAboutANiceGameOfChess(f"{input_folder}/aoc2016_day05.txt")
-    assert puzzle.first_password == "1a3099aa"
-    assert puzzle.second_password == "694190cd"
+    puzzle = HowAboutANiceGameOfChess(private_aoc.input_file)
+    assert puzzle.first_password == private_aoc.answer(1)
+    assert puzzle.second_password == private_aoc.answer(2)
 
 
 def test_day06_samples():
@@ -96,12 +91,12 @@ def test_day06_samples():
     assert test.least_common == "advent"
 
 
-def test_day06():
+def test_day06(private_aoc):
     from aoc2016.day06.d06 import SignalsAndNoise
 
-    puzzle = SignalsAndNoise(f"{input_folder}/aoc2016_day06.txt")
-    assert puzzle.most_common == "mshjnduc"
-    assert puzzle.least_common == "apfeeebz"
+    puzzle = SignalsAndNoise(private_aoc.input_file)
+    assert puzzle.most_common == private_aoc.answer(1)
+    assert puzzle.least_common == private_aoc.answer(2)
 
 
 def test_day07_samples():
@@ -111,12 +106,12 @@ def test_day07_samples():
     assert InternetProtocolVersion7("./python/aoc2016/day07/sample2.txt").SSL_count() == 3
 
 
-def test_day07():
+def test_day07(private_aoc):
     from aoc2016.day07.d07 import InternetProtocolVersion7
 
-    puzzle = InternetProtocolVersion7(f"{input_folder}/aoc2016_day07.txt")
-    assert puzzle.TLS_count() == 105
-    assert puzzle.SSL_count() == 258
+    puzzle = InternetProtocolVersion7(private_aoc.input_file)
+    assert puzzle.TLS_count() == private_aoc.answer(1)
+    assert puzzle.SSL_count() == private_aoc.answer(2)
 
 
 def test_day08_samples():
@@ -126,11 +121,11 @@ def test_day08_samples():
     assert test.lit_led_count() == 6
 
 
-def test_day08():
+def test_day08(private_aoc):
     from aoc2016.day08.d08 import TwoFactorAuthentication
 
-    puzzle = TwoFactorAuthentication(f"{input_folder}/aoc2016_day08.txt")
-    assert puzzle.lit_led_count() == 115
+    puzzle = TwoFactorAuthentication(private_aoc.input_file)
+    assert puzzle.lit_led_count() == private_aoc.answer(1)
 
 
 def test_day09_samples():
@@ -156,12 +151,12 @@ def test_day09_samples():
     assert test.get_length(version=2) == 445
 
 
-def test_day09():
+def test_day09(private_aoc):
     from aoc2016.day09.d09 import ExplosivesInCyberspace
 
-    puzzle = ExplosivesInCyberspace(f"{input_folder}/aoc2016_day09.txt")
-    assert puzzle.get_length(version=1) == 97714
-    assert puzzle.get_length(version=2) == 10762972461
+    puzzle = ExplosivesInCyberspace(private_aoc.input_file)
+    assert puzzle.get_length(version=1) == private_aoc.answer(1)
+    assert puzzle.get_length(version=2) == private_aoc.answer(2)
 
 
 def test_day10_samples():
@@ -175,12 +170,12 @@ def test_day10_samples():
     assert test.searched_bot == 0
 
 
-def test_day10():
+def test_day10(private_aoc):
     from aoc2016.day10.d10 import BalanceBots
 
-    puzzle = BalanceBots(f"{input_folder}/aoc2016_day10.txt")
-    assert puzzle.searched_bot == 147
-    assert puzzle.final_output == 55637
+    puzzle = BalanceBots(private_aoc.input_file)
+    assert puzzle.searched_bot == private_aoc.answer(1)
+    assert puzzle.final_output == private_aoc.answer(2)
 
 
 def test_day11_samples():
@@ -190,12 +185,12 @@ def test_day11_samples():
     assert test.min_number_of_steps() == 11
 
 
-def test_day11():
+def test_day11(private_aoc):
     from aoc2016.day11.d11 import RadioisotopeThermoelectricGenerators
 
-    puzzle = RadioisotopeThermoelectricGenerators(f"{input_folder}/aoc2016_day11.txt")
-    assert puzzle.min_number_of_steps() == 37
-    assert puzzle.min_number_of_steps_with_extra_parts() == 61
+    puzzle = RadioisotopeThermoelectricGenerators(private_aoc.input_file)
+    assert puzzle.min_number_of_steps() == private_aoc.answer(1)
+    assert puzzle.min_number_of_steps_with_extra_parts() == private_aoc.answer(2)
 
 
 def test_day12_samples():
@@ -205,12 +200,12 @@ def test_day12_samples():
     assert test.run_assembunny_code() == 42
 
 
-def test_day12():
+def test_day12(private_aoc):
     from aoc2016.day12.d12 import LeonardosMonorail
 
-    puzzle = LeonardosMonorail(f"{input_folder}/aoc2016_day12.txt")
-    assert puzzle.run_assembunny_code() == 318009
-    assert puzzle.run_assembunny_code(ignition=1) == 9227663
+    puzzle = LeonardosMonorail(private_aoc.input_file)
+    assert puzzle.run_assembunny_code() == private_aoc.answer(1)
+    assert puzzle.run_assembunny_code(ignition=1) == private_aoc.answer(2)
 
 
 def test_day13_samples():
@@ -220,12 +215,12 @@ def test_day13_samples():
     assert test.shortest_path_to(7, 4) == 11
 
 
-def test_day13():
+def test_day13(private_aoc):
     from aoc2016.day13.d13 import AMazeOfTwistyLittleCubicles
 
-    puzzle = AMazeOfTwistyLittleCubicles(f"{input_folder}/aoc2016_day13.txt")
-    assert puzzle.shortest_path_to(31, 39) == 86
-    assert puzzle.locations_reachable_by_50_steps() == 127
+    puzzle = AMazeOfTwistyLittleCubicles(private_aoc.input_file)
+    assert puzzle.shortest_path_to(31, 39) == private_aoc.answer(1)
+    assert puzzle.locations_reachable_by_50_steps() == private_aoc.answer(2)
 
 
 def test_day14_samples():
@@ -236,12 +231,12 @@ def test_day14_samples():
     assert test.find_64th_key(2016) == 22551
 
 
-def test_day14():
+def test_day14(private_aoc):
     from aoc2016.day14.d14 import OneTimePad
 
-    puzzle = OneTimePad(f"{input_folder}/aoc2016_day14.txt")
-    assert puzzle.find_64th_key() == 35186
-    assert puzzle.find_64th_key(2016) == 22429
+    puzzle = OneTimePad(private_aoc.input_file)
+    assert puzzle.find_64th_key() == private_aoc.answer(1)
+    assert puzzle.find_64th_key(2016) == private_aoc.answer(2)
 
 
 def test_day15_samples():
@@ -251,12 +246,12 @@ def test_day15_samples():
     assert test.fist_capsule_passing_time() == 5
 
 
-def test_day15():
+def test_day15(private_aoc):
     from aoc2016.day15.d15 import TimingIsEverything
 
-    puzzle = TimingIsEverything(f"{input_folder}/aoc2016_day15.txt")
-    assert puzzle.fist_capsule_passing_time() == 400589
-    assert puzzle.fist_capsule_passing_time(extra_disc=True) == 3045959
+    puzzle = TimingIsEverything(private_aoc.input_file)
+    assert puzzle.fist_capsule_passing_time() == private_aoc.answer(1)
+    assert puzzle.fist_capsule_passing_time(extra_disc=True) == private_aoc.answer(2)
 
 
 def test_day16_samples():
@@ -266,12 +261,12 @@ def test_day16_samples():
     assert test.checksum() == "01100"
 
 
-def test_day16():
+def test_day16(private_aoc):
     from aoc2016.day16.d16 import Puzzle
 
-    puzzle = Puzzle(f"{input_folder}/aoc2016_day16.txt")
-    assert puzzle.checksum(disk_len=272) == "10101001010100001"
-    assert puzzle.checksum(disk_len=35651584) == "10100001110101001"
+    puzzle = Puzzle(private_aoc.input_file)
+    assert puzzle.checksum(disk_len=272) == private_aoc.answer(1)
+    assert puzzle.checksum(disk_len=35651584) == private_aoc.answer(2)
 
 
 def test_day17_samples():
@@ -288,12 +283,12 @@ def test_day17_samples():
     assert test.length_of_longest_path() == 830
 
 
-def test_day17():
+def test_day17(private_aoc):
     from aoc2016.day17.d17 import TwoStepsForward
 
-    puzzle = TwoStepsForward(f"{input_folder}/aoc2016_day17.txt")
-    assert puzzle.shortest_path() == "DUDDRLRRRD"
-    assert puzzle.length_of_longest_path() == 578
+    puzzle = TwoStepsForward(private_aoc.input_file)
+    assert puzzle.shortest_path() == private_aoc.answer(1)
+    assert puzzle.length_of_longest_path() == private_aoc.answer(2)
 
 
 def test_day18_samples():
@@ -305,12 +300,12 @@ def test_day18_samples():
     assert test.safe_count(10) == 38
 
 
-def test_day18():
+def test_day18(private_aoc):
     from aoc2016.day18.d18 import LikeARogue
 
-    puzzle = LikeARogue(f"{input_folder}/aoc2016_day18.txt")
-    assert puzzle.safe_count(40) == 1961
-    assert puzzle.safe_count(400000) == 20000795
+    puzzle = LikeARogue(private_aoc.input_file)
+    assert puzzle.safe_count(40) == private_aoc.answer(1)
+    assert puzzle.safe_count(400000) == private_aoc.answer(2)
 
 
 def test_day19_samples():
@@ -329,12 +324,12 @@ def test_day19_samples():
     assert test.who_wins_grab_from_front() == 270
 
 
-def test_day19():
+def test_day19(private_aoc):
     from aoc2016.day19.d19 import AnElephantNamedJoseph
 
-    puzzle = AnElephantNamedJoseph(f"{input_folder}/aoc2016_day19.txt")
-    assert puzzle.who_wins_grab_from_left() == 1834903
-    assert puzzle.who_wins_grab_from_front() == 1420280
+    puzzle = AnElephantNamedJoseph(private_aoc.input_file)
+    assert puzzle.who_wins_grab_from_left() == private_aoc.answer(1)
+    assert puzzle.who_wins_grab_from_front() == private_aoc.answer(2)
 
 
 def test_day20_samples():
@@ -344,12 +339,12 @@ def test_day20_samples():
     assert test.first_valid == 3
 
 
-def test_day20():
+def test_day20(private_aoc):
     from aoc2016.day20.d20 import FirewallRules
 
-    puzzle = FirewallRules(f"{input_folder}/aoc2016_day20.txt", max_ip=4294967295)
-    assert puzzle.first_valid == 22887907
-    assert puzzle.valid_count == 109
+    puzzle = FirewallRules(private_aoc.input_file, max_ip=4294967295)
+    assert puzzle.first_valid == private_aoc.answer(1)
+    assert puzzle.valid_count == private_aoc.answer(2)
 
 
 def test_day21_samples():
@@ -359,12 +354,12 @@ def test_day21_samples():
     assert test.scramble("abcde") == "decab"
 
 
-def test_day21():
+def test_day21(private_aoc):
     from aoc2016.day21.d21 import ScrambledLettersAndHash
 
-    puzzle = ScrambledLettersAndHash(f"{input_folder}/aoc2016_day21.txt")
-    assert puzzle.scramble("abcdefgh") == "aefgbcdh"
-    assert puzzle.find_unscrambled("fbgdceah") == "egcdahbf"
+    puzzle = ScrambledLettersAndHash(private_aoc.input_file)
+    assert puzzle.scramble("abcdefgh") == private_aoc.answer(1)
+    assert puzzle.find_unscrambled("fbgdceah") == private_aoc.answer(2)
 
 
 def test_day22_samples():
@@ -374,12 +369,12 @@ def test_day22_samples():
     assert test.steps_to_move_goal() == 7
 
 
-def test_day22():
+def test_day22(private_aoc):
     from aoc2016.day22.d22 import GridComputing
 
-    puzzle = GridComputing(f"{input_folder}/aoc2016_day22.txt")
-    assert puzzle.viable_pairs_count() == 955
-    assert puzzle.steps_to_move_goal() == 246
+    puzzle = GridComputing(private_aoc.input_file)
+    assert puzzle.viable_pairs_count() == private_aoc.answer(1)
+    assert puzzle.steps_to_move_goal() == private_aoc.answer(2)
 
 
 def test_day23_samples():
@@ -389,13 +384,13 @@ def test_day23_samples():
     assert test.run_assembunny_code_adhoc(eggs_number=7) == 3
 
 
-def test_day23():
+def test_day23(private_aoc):
     from aoc2016.day23.d23 import SafeCracking
 
-    puzzle = SafeCracking(f"{input_folder}/aoc2016_day23.txt")
-    assert puzzle.run_assembunny_code_adhoc(eggs_number=7) == 10584
-    assert puzzle.run_assembunny_code(eggs_number=7) == 10584
-    assert puzzle.run_assembunny_code(eggs_number=12) == 479007144
+    puzzle = SafeCracking(private_aoc.input_file)
+    assert puzzle.run_assembunny_code_adhoc(eggs_number=7) == private_aoc.answer(1)
+    assert puzzle.run_assembunny_code(eggs_number=7) == private_aoc.answer(1)
+    assert puzzle.run_assembunny_code(eggs_number=12) == private_aoc.answer(2)
 
 
 def test_day24_samples():
@@ -405,16 +400,16 @@ def test_day24_samples():
     assert test.min_steps_to_meet_all_numbers() == 14
 
 
-def test_day24():
+def test_day24(private_aoc):
     from aoc2016.day24.d24 import AirDuctSpelunking
 
-    puzzle = AirDuctSpelunking(f"{input_folder}/aoc2016_day24.txt")
-    assert puzzle.min_steps_to_meet_all_numbers() == 474
-    assert puzzle.min_steps_to_meet_all_numbers_and_return() == 696
+    puzzle = AirDuctSpelunking(private_aoc.input_file)
+    assert puzzle.min_steps_to_meet_all_numbers() == private_aoc.answer(1)
+    assert puzzle.min_steps_to_meet_all_numbers_and_return() == private_aoc.answer(2)
 
 
-def test_day25():
+def test_day25(private_aoc):
     from aoc2016.day25.d25 import ClockSignal
 
-    puzzle = ClockSignal(f"{input_folder}/aoc2016_day25.txt")
-    assert puzzle.find_minimum_init_value() == 189
+    puzzle = ClockSignal(private_aoc.input_file)
+    assert puzzle.find_minimum_init_value() == private_aoc.answer(1)

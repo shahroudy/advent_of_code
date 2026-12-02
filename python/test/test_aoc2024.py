@@ -1,8 +1,3 @@
-import os
-
-input_folder = os.environ.get("aoc_inputs")
-
-
 def test_day01_samples():
     from aoc2024.day01.d01 import HistorianHysteria
 
@@ -11,12 +6,12 @@ def test_day01_samples():
     assert test.similarity_score() == 31
 
 
-def test_day01():
+def test_day01(private_aoc):
     from aoc2024.day01.d01 import HistorianHysteria
 
-    test = HistorianHysteria(f"{input_folder}/aoc2024_day01.txt")
-    assert test.total_distance() == 2375403
-    assert test.similarity_score() == 23082277
+    test = HistorianHysteria(private_aoc.input_file)
+    assert test.total_distance() == private_aoc.answer(1)
+    assert test.similarity_score() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -27,12 +22,12 @@ def test_day02_samples():
     assert test.safe_count(1) == 4
 
 
-def test_day02():
+def test_day02(private_aoc):
     from aoc2024.day02.d02 import RedNosedReports
 
-    test = RedNosedReports(f"{input_folder}/aoc2024_day02.txt")
-    assert test.safe_count(0) == 472
-    assert test.safe_count(1) == 520
+    test = RedNosedReports(private_aoc.input_file)
+    assert test.safe_count(0) == private_aoc.answer(1)
+    assert test.safe_count(1) == private_aoc.answer(2)
 
 
 def test_day03_samples():
@@ -44,12 +39,12 @@ def test_day03_samples():
     assert test.sum_of_all_multiplications(True) == 48
 
 
-def test_day03():
+def test_day03(private_aoc):
     from aoc2024.day03.d03 import MullItOver
 
-    test = MullItOver(f"{input_folder}/aoc2024_day03.txt")
-    assert test.sum_of_all_multiplications() == 168539636
-    assert test.sum_of_all_multiplications(True) == 97529391
+    test = MullItOver(private_aoc.input_file)
+    assert test.sum_of_all_multiplications() == private_aoc.answer(1)
+    assert test.sum_of_all_multiplications(True) == private_aoc.answer(2)
 
 
 def test_day04_samples():
@@ -60,12 +55,12 @@ def test_day04_samples():
     assert test.count_X_MAS() == 9
 
 
-def test_day04():
+def test_day04(private_aoc):
     from aoc2024.day04.d04 import CeresSearch
 
-    test = CeresSearch(f"{input_folder}/aoc2024_day04.txt")
-    assert test.count_XMAS() == 2401
-    assert test.count_X_MAS() == 1822
+    test = CeresSearch(private_aoc.input_file)
+    assert test.count_XMAS() == private_aoc.answer(1)
+    assert test.count_X_MAS() == private_aoc.answer(2)
 
 
 def test_day05_samples():
@@ -76,12 +71,12 @@ def test_day05_samples():
     assert test.changed_medians_sum == 123
 
 
-def test_day05():
+def test_day05(private_aoc):
     from aoc2024.day05.d05 import PrintQueue
 
-    test = PrintQueue(f"{input_folder}/aoc2024_day05.txt")
-    assert test.not_changed_medians_sum == 6041
-    assert test.changed_medians_sum == 4884
+    test = PrintQueue(private_aoc.input_file)
+    assert test.not_changed_medians_sum == private_aoc.answer(1)
+    assert test.changed_medians_sum == private_aoc.answer(2)
 
 
 def test_day06_samples():
@@ -92,12 +87,12 @@ def test_day06_samples():
     assert test.number_of_looping_obstructions() == 6
 
 
-def test_day06():
+def test_day06(private_aoc):
     from aoc2024.day06.d06 import GuardGallivant
 
-    test = GuardGallivant(f"{input_folder}/aoc2024_day06.txt")
-    assert test.number_of_visited_positions() == 5162
-    assert test.number_of_looping_obstructions() == 1909
+    test = GuardGallivant(private_aoc.input_file)
+    assert test.number_of_visited_positions() == private_aoc.answer(1)
+    assert test.number_of_looping_obstructions() == private_aoc.answer(2)
 
 
 def test_day07_samples():
@@ -108,12 +103,12 @@ def test_day07_samples():
     assert test.total_calibration(3) == 11387
 
 
-def test_day07():
+def test_day07(private_aoc):
     from aoc2024.day07.d07 import BridgeRepair
 
-    test = BridgeRepair(f"{input_folder}/aoc2024_day07.txt")
-    assert test.total_calibration(2) == 3312271365652
-    assert test.total_calibration(3) == 509463489296712
+    test = BridgeRepair(private_aoc.input_file)
+    assert test.total_calibration(2) == private_aoc.answer(1)
+    assert test.total_calibration(3) == private_aoc.answer(2)
 
 
 def test_day08_samples():
@@ -126,12 +121,12 @@ def test_day08_samples():
     assert test.count_antinode(True) == 9
 
 
-def test_day08():
+def test_day08(private_aoc):
     from aoc2024.day08.d08 import ResonantCollinearity
 
-    test = ResonantCollinearity(f"{input_folder}/aoc2024_day08.txt")
-    assert test.count_antinode() == 359
-    assert test.count_antinode(True) == 1293
+    test = ResonantCollinearity(private_aoc.input_file)
+    assert test.count_antinode() == private_aoc.answer(1)
+    assert test.count_antinode(True) == private_aoc.answer(2)
 
 
 def test_day09_samples():
@@ -142,12 +137,12 @@ def test_day09_samples():
     assert test.checksum_after_moving_files_in_blocks() == 2858
 
 
-def test_day09():
+def test_day09(private_aoc):
     from aoc2024.day09.d09 import DiskFragmenter
 
-    test = DiskFragmenter(f"{input_folder}/aoc2024_day09.txt")
-    assert test.checksum_after_moving_files() == 6432869891895
-    assert test.checksum_after_moving_files_in_blocks() == 6467290479134
+    test = DiskFragmenter(private_aoc.input_file)
+    assert test.checksum_after_moving_files() == private_aoc.answer(1)
+    assert test.checksum_after_moving_files_in_blocks() == private_aoc.answer(2)
 
 
 def test_day10_samples():
@@ -165,13 +160,13 @@ def test_day10_samples():
     assert HoofIt("./python/aoc2024/day10/sample9.txt").sum_of_path_counts() == 81
 
 
-def test_day10():
+def test_day10(private_aoc):
     from aoc2024.day10.d10 import HoofIt
 
-    puzzle = HoofIt(f"{input_folder}/aoc2024_day10.txt")
+    puzzle = HoofIt(private_aoc.input_file)
 
-    assert puzzle.count_of_all_reachable_targets() == 652
-    assert puzzle.sum_of_path_counts() == 1432
+    assert puzzle.count_of_all_reachable_targets() == private_aoc.answer(1)
+    assert puzzle.sum_of_path_counts() == private_aoc.answer(2)
 
 
 def test_day11_samples():
@@ -186,13 +181,13 @@ def test_day11_samples():
     assert PlutonianPebbles("./python/aoc2024/day11/sample1.txt").stone_count_after(25) == 55312
 
 
-def test_day11():
+def test_day11(private_aoc):
     from aoc2024.day11.d11 import PlutonianPebbles
 
-    data = f"{input_folder}/aoc2024_day11.txt"
+    data = private_aoc.input_file
 
-    assert PlutonianPebbles(data).stone_count_after(25) == 189092
-    assert PlutonianPebbles(data).stone_count_after(75) == 224869647102559
+    assert PlutonianPebbles(data).stone_count_after(25) == private_aoc.answer(1)
+    assert PlutonianPebbles(data).stone_count_after(75) == private_aoc.answer(2)
 
 
 def test_day12_samples():
@@ -208,13 +203,13 @@ def test_day12_samples():
     assert GardenGroups("./python/aoc2024/day12/sample4.txt").total_price_discounted() == 368
 
 
-def test_day12():
+def test_day12(private_aoc):
     from aoc2024.day12.d12 import GardenGroups
 
-    data = f"{input_folder}/aoc2024_day12.txt"
+    data = private_aoc.input_file
 
-    assert GardenGroups(data).total_price() == 1421958
-    assert GardenGroups(data).total_price_discounted() == 885394
+    assert GardenGroups(data).total_price() == private_aoc.answer(1)
+    assert GardenGroups(data).total_price_discounted() == private_aoc.answer(2)
 
 
 def test_day13_samples():
@@ -223,13 +218,13 @@ def test_day13_samples():
     assert ClawContraption("./python/aoc2024/day13/sample1.txt").min_tokens_for_most_win() == 480
 
 
-def test_day13():
+def test_day13(private_aoc):
     from aoc2024.day13.d13 import ClawContraption
 
-    data = f"{input_folder}/aoc2024_day13.txt"
+    data = private_aoc.input_file
 
-    assert ClawContraption(data).min_tokens_for_most_win() == 25751
-    assert ClawContraption(data).min_tokens_for_most_win(10000000000000) == 108528956728655
+    assert ClawContraption(data).min_tokens_for_most_win() == private_aoc.answer(1)
+    assert ClawContraption(data).min_tokens_for_most_win(10000000000000) == private_aoc.answer(2)
 
 
 def test_day14_samples():
@@ -239,13 +234,13 @@ def test_day14_samples():
     assert test.safety_factor() == 12
 
 
-def test_day14():
+def test_day14(private_aoc):
     from aoc2024.day14.d14 import RestroomRedoubt
 
-    data = f"{input_folder}/aoc2024_day14.txt"
+    data = private_aoc.input_file
     puzzle = RestroomRedoubt(data, cols=101, rows=103)
-    assert puzzle.safety_factor() == 215476074
-    assert puzzle.time_to_display_easter_egg(display=False) == 6285
+    assert puzzle.safety_factor() == private_aoc.answer(1)
+    assert puzzle.time_to_display_easter_egg(display=False) == private_aoc.answer(2)
 
 
 def test_day15_samples():
@@ -258,13 +253,13 @@ def test_day15_samples():
     assert test.move_boxes(is_second_warehouse=True) == 9021
 
 
-def test_day15():
+def test_day15(private_aoc):
     from aoc2024.day15.d15 import WarehouseWoes
 
-    data = f"{input_folder}/aoc2024_day15.txt"
+    data = private_aoc.input_file
 
-    assert WarehouseWoes(data).move_boxes() == 1429911
-    assert WarehouseWoes(data).move_boxes(is_second_warehouse=True) == 1453087
+    assert WarehouseWoes(data).move_boxes() == private_aoc.answer(1)
+    assert WarehouseWoes(data).move_boxes(is_second_warehouse=True) == private_aoc.answer(2)
 
 
 def test_day16_samples():
@@ -278,13 +273,13 @@ def test_day16_samples():
     assert test.best_paths_tile_count == 64
 
 
-def test_day16():
+def test_day16(private_aoc):
     from aoc2024.day16.d16 import ReindeerMaze
 
-    data = f"{input_folder}/aoc2024_day16.txt"
+    data = private_aoc.input_file
     puzzle = ReindeerMaze(data)
-    assert puzzle.lowest_score == 89460
-    assert puzzle.best_paths_tile_count == 504
+    assert puzzle.lowest_score == private_aoc.answer(1)
+    assert puzzle.best_paths_tile_count == private_aoc.answer(2)
 
 
 def test_day17_samples():
@@ -294,14 +289,14 @@ def test_day17_samples():
     assert test.run_the_program() == "4,6,3,5,6,3,5,2,1,0"
 
 
-def test_day17():
+def test_day17(private_aoc):
     from aoc2024.day17.d17 import ChronospatialComputer
 
-    data = f"{input_folder}/aoc2024_day17.txt"
+    data = private_aoc.input_file
     puzzle = ChronospatialComputer(data)
 
-    assert puzzle.run_the_program() == "1,5,3,0,2,5,2,5,3"
-    assert puzzle.find_min_A_to_output_the_same_program() == 108107566389757
+    assert puzzle.run_the_program() == private_aoc.answer(1)
+    assert puzzle.find_min_A_to_output_the_same_program() == private_aoc.answer(2)
 
 
 def test_day18_samples():
@@ -311,13 +306,13 @@ def test_day18_samples():
     assert RAMRun("./python/aoc2024/day18/sample1.txt", 6).first_blocking_byte(12) == "6,1"
 
 
-def test_day18():
+def test_day18(private_aoc):
     from aoc2024.day18.d18 import RAMRun
 
-    data = f"{input_folder}/aoc2024_day18.txt"
+    data = private_aoc.input_file
 
-    assert RAMRun(data, 70).min_steps_to_reach_goal(1024) == 280
-    assert RAMRun(data, 70).first_blocking_byte(1024) == "28,56"
+    assert RAMRun(data, 70).min_steps_to_reach_goal(1024) == private_aoc.answer(1)
+    assert RAMRun(data, 70).first_blocking_byte(1024) == private_aoc.answer(2)
 
 
 def test_day19_samples():
@@ -328,13 +323,13 @@ def test_day19_samples():
     assert test.sum_of_all_possible_ways() == 16
 
 
-def test_day19():
+def test_day19(private_aoc):
     from aoc2024.day19.d19 import LinenLayout
 
-    data = f"{input_folder}/aoc2024_day19.txt"
+    data = private_aoc.input_file
 
-    assert LinenLayout(data).number_of_possible_patters() == 313
-    assert LinenLayout(data).sum_of_all_possible_ways() == 666491493769758
+    assert LinenLayout(data).number_of_possible_patters() == private_aoc.answer(1)
+    assert LinenLayout(data).sum_of_all_possible_ways() == private_aoc.answer(2)
 
 
 def test_day20_samples():
@@ -344,15 +339,15 @@ def test_day20_samples():
     assert RaceCondition("./python/aoc2024/day20/sample1.txt").cheat_count(20, 50) == 285
 
 
-def test_day20():
+def test_day20(private_aoc):
     from aoc2024.day20.d20 import RaceCondition
 
-    data = f"{input_folder}/aoc2024_day20.txt"
+    data = private_aoc.input_file
 
     puzzle = RaceCondition(data)
 
-    assert puzzle.cheat_count(2, 100) == 1365
-    assert puzzle.cheat_count(20, 100) == 986082
+    assert puzzle.cheat_count(2, 100) == private_aoc.answer(1)
+    assert puzzle.cheat_count(20, 100) == private_aoc.answer(2)
 
 
 def test_day21_samples():
@@ -366,13 +361,13 @@ def test_day21_samples():
     assert KeypadConundrum("./python/aoc2024/day21/sample6.txt").sum_of_complexities(2) == 126384
 
 
-def test_day21():
+def test_day21(private_aoc):
     from aoc2024.day21.d21 import KeypadConundrum
 
-    data = f"{input_folder}/aoc2024_day21.txt"
+    data = private_aoc.input_file
 
-    assert KeypadConundrum(data).sum_of_complexities(2) == 222670
-    assert KeypadConundrum(data).sum_of_complexities(25) == 271397390297138
+    assert KeypadConundrum(data).sum_of_complexities(2) == private_aoc.answer(1)
+    assert KeypadConundrum(data).sum_of_complexities(25) == private_aoc.answer(2)
 
 
 def test_day22_samples():
@@ -382,15 +377,15 @@ def test_day22_samples():
     assert MonkeyMarket("./python/aoc2024/day22/sample2.txt").most_bananas == 23
 
 
-def test_day22():
+def test_day22(private_aoc):
     from aoc2024.day22.d22 import MonkeyMarket
 
-    data = f"{input_folder}/aoc2024_day22.txt"
+    data = private_aoc.input_file
 
     puzzle = MonkeyMarket(data)
 
-    assert puzzle.sum_of_final_secrets == 21147129593
-    assert puzzle.most_bananas == 2445
+    assert puzzle.sum_of_final_secrets == private_aoc.answer(1)
+    assert puzzle.most_bananas == private_aoc.answer(2)
 
 
 def test_day23_samples():
@@ -400,15 +395,15 @@ def test_day23_samples():
     assert LANParty("./python/aoc2024/day23/sample1.txt").password() == "co,de,ka,ta"
 
 
-def test_day23():
+def test_day23(private_aoc):
     from aoc2024.day23.d23 import LANParty
 
-    data = f"{input_folder}/aoc2024_day23.txt"
+    data = private_aoc.input_file
 
     puzzle = LANParty(data)
 
-    assert puzzle.triple_count_with_t() == 1173
-    assert puzzle.password() == "cm,de,ez,gv,hg,iy,or,pw,qu,rs,sn,uc,wq"
+    assert puzzle.triple_count_with_t() == private_aoc.answer(1)
+    assert puzzle.password() == private_aoc.answer(2)
 
 
 def test_day24_samples():
@@ -418,15 +413,15 @@ def test_day24_samples():
     assert CrossedWires("./python/aoc2024/day24/sample2.txt").generated_output() == 2024
 
 
-def test_day24():
+def test_day24(private_aoc):
     from aoc2024.day24.d24 import CrossedWires
 
-    data = f"{input_folder}/aoc2024_day24.txt"
+    data = private_aoc.input_file
 
     puzzle = CrossedWires(data)
 
-    assert puzzle.generated_output() == 47666458872582
-    assert puzzle.swapped_wires() == "dnt,gdf,gwc,jst,mcm,z05,z15,z30"
+    assert puzzle.generated_output() == private_aoc.answer(1)
+    assert puzzle.swapped_wires() == private_aoc.answer(2)
 
 
 def test_day25_samples():
@@ -435,11 +430,11 @@ def test_day25_samples():
     assert CodeChronicle("./python/aoc2024/day25/sample1.txt").count_fit_pairs() == 3
 
 
-def test_day25():
+def test_day25(private_aoc):
     from aoc2024.day25.d25 import CodeChronicle
 
-    data = f"{input_folder}/aoc2024_day25.txt"
+    data = private_aoc.input_file
 
     puzzle = CodeChronicle(data)
 
-    assert puzzle.count_fit_pairs() == 3116
+    assert puzzle.count_fit_pairs() == private_aoc.answer(1)

@@ -1,5 +1,3 @@
-import os
-
 from aoc2023.day01.d01 import Trebuchet
 from aoc2023.day02.d02 import CubeConundrum
 from aoc2023.day03.d03 import GearRatios
@@ -26,8 +24,6 @@ from aoc2023.day23.d23 import ALongWalk
 from aoc2023.day24.d24 import NeverTellMeTheOdds
 from aoc2023.day25.d25 import Snowverload
 
-input_folder = os.environ.get("aoc_inputs")
-
 
 def test_day01_samples():
     test = Trebuchet("./python/aoc2023/day01/sample1.txt")
@@ -36,10 +32,10 @@ def test_day01_samples():
     assert test.sum_of_first_and_last_alphanumeric_digits() == 281
 
 
-def test_day01():
-    test = Trebuchet(f"{input_folder}/aoc2023_day01.txt")
-    assert test.sum_of_first_and_last_digits() == 55816
-    assert test.sum_of_first_and_last_alphanumeric_digits() == 54980
+def test_day01(private_aoc):
+    test = Trebuchet(private_aoc.input_file)
+    assert test.sum_of_first_and_last_digits() == private_aoc.answer(1)
+    assert test.sum_of_first_and_last_alphanumeric_digits() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -48,10 +44,10 @@ def test_day02_samples():
     assert test.sum_of_power_of_sets() == 2286
 
 
-def test_day02():
-    test = CubeConundrum(f"{input_folder}/aoc2023_day02.txt")
-    assert test.sum_of_possible_games() == 2207
-    assert test.sum_of_power_of_sets() == 62241
+def test_day02(private_aoc):
+    test = CubeConundrum(private_aoc.input_file)
+    assert test.sum_of_possible_games() == private_aoc.answer(1)
+    assert test.sum_of_power_of_sets() == private_aoc.answer(2)
 
 
 def test_day03_samples():
@@ -60,10 +56,10 @@ def test_day03_samples():
     assert test.sum_of_gear_ratios() == 467835
 
 
-def test_day03():
-    test = GearRatios(f"{input_folder}/aoc2023_day03.txt")
-    assert test.sum_of_part_numbers_in_engine_schematic() == 554003
-    assert test.sum_of_gear_ratios() == 87263515
+def test_day03(private_aoc):
+    test = GearRatios(private_aoc.input_file)
+    assert test.sum_of_part_numbers_in_engine_schematic() == private_aoc.answer(1)
+    assert test.sum_of_gear_ratios() == private_aoc.answer(2)
 
 
 def test_day04_samples():
@@ -72,10 +68,10 @@ def test_day04_samples():
     assert test.sum_of_card_copies() == 30
 
 
-def test_day04():
-    test = Scratchcards(f"{input_folder}/aoc2023_day04.txt")
-    assert test.sum_of_points() == 20407
-    assert test.sum_of_card_copies() == 23806951
+def test_day04(private_aoc):
+    test = Scratchcards(private_aoc.input_file)
+    assert test.sum_of_points() == private_aoc.answer(1)
+    assert test.sum_of_card_copies() == private_aoc.answer(2)
 
 
 def test_day05_samples():
@@ -84,10 +80,10 @@ def test_day05_samples():
     assert test.min_location_for_input_seed_ranges() == 46
 
 
-def test_day05():
-    test = IfYouGiveASeedAFertilizer(f"{input_folder}/aoc2023_day05.txt")
-    assert test.min_location_for_input_seeds() == 196167384
-    assert test.min_location_for_input_seed_ranges() == 125742456
+def test_day05(private_aoc):
+    test = IfYouGiveASeedAFertilizer(private_aoc.input_file)
+    assert test.min_location_for_input_seeds() == private_aoc.answer(1)
+    assert test.min_location_for_input_seed_ranges() == private_aoc.answer(2)
 
 
 def test_day06_samples():
@@ -96,10 +92,10 @@ def test_day06_samples():
     assert test.ways_to_beat_the_combined_record() == 71503
 
 
-def test_day06():
-    test = WaitForIt(f"{input_folder}/aoc2023_day06.txt")
-    assert test.ways_to_beat_records() == 1710720
-    assert test.ways_to_beat_the_combined_record() == 35349468
+def test_day06(private_aoc):
+    test = WaitForIt(private_aoc.input_file)
+    assert test.ways_to_beat_records() == private_aoc.answer(1)
+    assert test.ways_to_beat_the_combined_record() == private_aoc.answer(2)
 
 
 def test_day07_samples():
@@ -108,10 +104,10 @@ def test_day07_samples():
     assert test.total_winnings(joker=True) == 5905
 
 
-def test_day07():
-    test = CamelCards(f"{input_folder}/aoc2023_day07.txt")
-    assert test.total_winnings() == 251287184
-    assert test.total_winnings(joker=True) == 250757288
+def test_day07(private_aoc):
+    test = CamelCards(private_aoc.input_file)
+    assert test.total_winnings() == private_aoc.answer(1)
+    assert test.total_winnings(joker=True) == private_aoc.answer(2)
 
 
 def test_day08_samples():
@@ -123,10 +119,10 @@ def test_day08_samples():
     assert test.navigate_ghost() == 6
 
 
-def test_day08():
-    test = HauntedWasteland(f"{input_folder}/aoc2023_day08.txt")
-    assert test.navigate_human() == 20569
-    assert test.navigate_ghost() == 21366921060721
+def test_day08(private_aoc):
+    test = HauntedWasteland(private_aoc.input_file)
+    assert test.navigate_human() == private_aoc.answer(1)
+    assert test.navigate_ghost() == private_aoc.answer(2)
 
 
 def test_day09_samples():
@@ -135,10 +131,10 @@ def test_day09_samples():
     assert test.sum_firsts == 2
 
 
-def test_day09():
-    test = MirageMaintenance(f"{input_folder}/aoc2023_day09.txt")
-    assert test.sum_lasts == 1974232246
-    assert test.sum_firsts == 928
+def test_day09(private_aoc):
+    test = MirageMaintenance(private_aoc.input_file)
+    assert test.sum_lasts == private_aoc.answer(1)
+    assert test.sum_firsts == private_aoc.answer(2)
 
 
 def test_day10_samples():
@@ -156,10 +152,10 @@ def test_day10_samples():
     assert test.count_inner_points() == 10
 
 
-def test_day10():
-    test = PipeMaze(f"{input_folder}/aoc2023_day10.txt")
-    assert test.loop_length() == 6725
-    assert test.count_inner_points() == 383
+def test_day10(private_aoc):
+    test = PipeMaze(private_aoc.input_file)
+    assert test.loop_length() == private_aoc.answer(1)
+    assert test.count_inner_points() == private_aoc.answer(2)
 
 
 def test_day11_samples():
@@ -169,10 +165,10 @@ def test_day11_samples():
     assert test.sum_distance_between_expanded_galaxies(100) == 8410
 
 
-def test_day11():
-    test = CosmicExpansion(f"{input_folder}/aoc2023_day11.txt")
-    assert test.sum_distance_between_expanded_galaxies() == 9214785
-    assert test.sum_distance_between_expanded_galaxies(1000000) == 613686987427
+def test_day11(private_aoc):
+    test = CosmicExpansion(private_aoc.input_file)
+    assert test.sum_distance_between_expanded_galaxies() == private_aoc.answer(1)
+    assert test.sum_distance_between_expanded_galaxies(1000000) == private_aoc.answer(2)
 
 
 def test_day12_samples():
@@ -196,10 +192,10 @@ def test_day12_samples():
     assert test.sum_of_different_arrangements(rep=5) == 506250
 
 
-def test_day12():
-    test = HotSprings(f"{input_folder}/aoc2023_day12.txt")
-    assert test.sum_of_different_arrangements() == 7350
-    assert test.sum_of_different_arrangements(rep=5) == 200097286528151
+def test_day12(private_aoc):
+    test = HotSprings(private_aoc.input_file)
+    assert test.sum_of_different_arrangements() == private_aoc.answer(1)
+    assert test.sum_of_different_arrangements(rep=5) == private_aoc.answer(2)
 
 
 def test_day13_samples():
@@ -208,10 +204,10 @@ def test_day13_samples():
     assert test.sum_of_reflections(smudge_count=1) == 400
 
 
-def test_day13():
-    test = PointOfIncidence(f"{input_folder}/aoc2023_day13.txt")
-    assert test.sum_of_reflections() == 36448
-    assert test.sum_of_reflections(smudge_count=1) == 35799
+def test_day13(private_aoc):
+    test = PointOfIncidence(private_aoc.input_file)
+    assert test.sum_of_reflections() == private_aoc.answer(1)
+    assert test.sum_of_reflections(smudge_count=1) == private_aoc.answer(2)
 
 
 def test_day14_samples():
@@ -220,10 +216,10 @@ def test_day14_samples():
     assert test.load_after_a_billion_cycles() == 64
 
 
-def test_day14():
-    test = ParabolicReflectorDish(f"{input_folder}/aoc2023_day14.txt")
-    assert test.load_after_single_tilt() == 109661
-    assert test.load_after_a_billion_cycles() == 90176
+def test_day14(private_aoc):
+    test = ParabolicReflectorDish(private_aoc.input_file)
+    assert test.load_after_single_tilt() == private_aoc.answer(1)
+    assert test.load_after_a_billion_cycles() == private_aoc.answer(2)
 
 
 def test_day15_samples():
@@ -234,10 +230,10 @@ def test_day15_samples():
     assert test.focusing_power_after_HASHMAP_lens_configuration() == 145
 
 
-def test_day15():
-    test = LensLibrary(f"{input_folder}/aoc2023_day15.txt")
-    assert test.input_hash() == 519603
-    assert test.focusing_power_after_HASHMAP_lens_configuration() == 244342
+def test_day15(private_aoc):
+    test = LensLibrary(private_aoc.input_file)
+    assert test.input_hash() == private_aoc.answer(1)
+    assert test.focusing_power_after_HASHMAP_lens_configuration() == private_aoc.answer(2)
 
 
 def test_day16_samples():
@@ -246,10 +242,10 @@ def test_day16_samples():
     assert test.max_beam_energized_count() == 51
 
 
-def test_day16():
-    test = TheFloorWillBeLava(f"{input_folder}/aoc2023_day16.txt")
-    assert test.top_left_beam_energized_count() == 8034
-    assert test.max_beam_energized_count() == 8225
+def test_day16(private_aoc):
+    test = TheFloorWillBeLava(private_aoc.input_file)
+    assert test.top_left_beam_energized_count() == private_aoc.answer(1)
+    assert test.max_beam_energized_count() == private_aoc.answer(2)
 
 
 def test_day17_samples():
@@ -260,10 +256,10 @@ def test_day17_samples():
     assert test.minimum_heat_loss(4, 10) == 71
 
 
-def test_day17():
-    test = ClumsyCrucible(f"{input_folder}/aoc2023_day17.txt")
-    assert test.minimum_heat_loss() == 797
-    assert test.minimum_heat_loss(4, 10) == 914
+def test_day17(private_aoc):
+    test = ClumsyCrucible(private_aoc.input_file)
+    assert test.minimum_heat_loss() == private_aoc.answer(1)
+    assert test.minimum_heat_loss(4, 10) == private_aoc.answer(2)
 
 
 def test_day18_samples():
@@ -272,10 +268,10 @@ def test_day18_samples():
     assert test.digged_area(swapped=True) == 952408144115
 
 
-def test_day18():
-    test = LavaductLagoon(f"{input_folder}/aoc2023_day18.txt")
-    assert test.digged_area() == 70026
-    assert test.digged_area(swapped=True) == 68548301037382
+def test_day18(private_aoc):
+    test = LavaductLagoon(private_aoc.input_file)
+    assert test.digged_area() == private_aoc.answer(1)
+    assert test.digged_area(swapped=True) == private_aoc.answer(2)
 
 
 def test_day19_samples():
@@ -284,10 +280,10 @@ def test_day19_samples():
     assert test.count_accepted_distinct_combinations() == 167409079868000
 
 
-def test_day19():
-    test = Aplenty(f"{input_folder}/aoc2023_day19.txt")
-    assert test.sum_rating_accepted_parts() == 350678
-    assert test.count_accepted_distinct_combinations() == 124831893423809
+def test_day19(private_aoc):
+    test = Aplenty(private_aoc.input_file)
+    assert test.sum_rating_accepted_parts() == private_aoc.answer(1)
+    assert test.count_accepted_distinct_combinations() == private_aoc.answer(2)
 
 
 def test_day20_samples():
@@ -297,10 +293,10 @@ def test_day20_samples():
     assert test.lmh == 11687500
 
 
-def test_day20():
-    test = PulsePropagation(f"{input_folder}/aoc2023_day20.txt")
-    assert test.lmh == 949764474
-    assert test.rx_activated == 243221023462303
+def test_day20(private_aoc):
+    test = PulsePropagation(private_aoc.input_file)
+    assert test.lmh == private_aoc.answer(1)
+    assert test.rx_activated == private_aoc.answer(2)
 
 
 def test_day21_samples():
@@ -308,10 +304,10 @@ def test_day21_samples():
     assert test.simple_garden_plots_count(steps=6) == 16
 
 
-def test_day21():
-    test = StepCounter(f"{input_folder}/aoc2023_day21.txt")
-    assert test.simple_garden_plots_count(steps=64) == 3770
-    assert test.garden_plots_in_indefinite_map(iterations=26501365) == 628206330073385
+def test_day21(private_aoc):
+    test = StepCounter(private_aoc.input_file)
+    assert test.simple_garden_plots_count(steps=64) == private_aoc.answer(1)
+    assert test.garden_plots_in_indefinite_map(iterations=26501365) == private_aoc.answer(2)
 
 
 def test_day22_samples():
@@ -320,10 +316,10 @@ def test_day22_samples():
     assert test.sum_falling_removing_other_bricks == 7
 
 
-def test_day22():
-    test = SandSlabs(f"{input_folder}/aoc2023_day22.txt")
-    assert test.disintegrated_count == 463
-    assert test.sum_falling_removing_other_bricks == 89727
+def test_day22(private_aoc):
+    test = SandSlabs(private_aoc.input_file)
+    assert test.disintegrated_count == private_aoc.answer(1)
+    assert test.sum_falling_removing_other_bricks == private_aoc.answer(2)
 
 
 def test_day23_samples():
@@ -332,10 +328,10 @@ def test_day23_samples():
     assert test.longest_hike(slopes=False) == 154
 
 
-def test_day23():
-    test = ALongWalk(f"{input_folder}/aoc2023_day23.txt")
-    assert test.longest_hike() == 1998
-    assert test.longest_hike(slopes=False) == 6434
+def test_day23(private_aoc):
+    test = ALongWalk(private_aoc.input_file)
+    assert test.longest_hike() == private_aoc.answer(1)
+    assert test.longest_hike(slopes=False) == private_aoc.answer(2)
 
 
 def test_day24_samples():
@@ -344,10 +340,10 @@ def test_day24_samples():
     assert test.find_the_rock_which_smashes_all_hailstone() == 47
 
 
-def test_day24():
-    test = NeverTellMeTheOdds(f"{input_folder}/aoc2023_day24.txt")
-    assert test.colliding_hailstone_pairs(low=200000000000000, high=400000000000000) == 12015
-    assert test.find_the_rock_which_smashes_all_hailstone() == 1016365642179116
+def test_day24(private_aoc):
+    test = NeverTellMeTheOdds(private_aoc.input_file)
+    assert test.colliding_hailstone_pairs(low=200000000000000, high=400000000000000) == private_aoc.answer(1)
+    assert test.find_the_rock_which_smashes_all_hailstone() == private_aoc.answer(2)
 
 
 def test_day25_samples():
@@ -355,6 +351,6 @@ def test_day25_samples():
     assert test.cut_three_wires() == 54
 
 
-def test_day25():
-    test = Snowverload(f"{input_folder}/aoc2023_day25.txt")
-    assert test.cut_three_wires() == 545528
+def test_day25(private_aoc):
+    test = Snowverload(private_aoc.input_file)
+    assert test.cut_three_wires() == private_aoc.answer(1)

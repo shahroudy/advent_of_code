@@ -1,8 +1,3 @@
-import os
-
-input_folder = os.environ.get("aoc_inputs")
-
-
 def test_day01_samples():
     from aoc2021.day01.d01 import SonarSweep
 
@@ -11,12 +6,12 @@ def test_day01_samples():
     assert test.depth_windows_increments() == 5
 
 
-def test_day01():
+def test_day01(private_aoc):
     from aoc2021.day01.d01 import SonarSweep
 
-    test = SonarSweep(f"{input_folder}/aoc2021_day01.txt")
-    assert test.depth_increments() == 1665
-    assert test.depth_windows_increments() == 1702
+    test = SonarSweep(private_aoc.input_file)
+    assert test.depth_increments() == private_aoc.answer(1)
+    assert test.depth_windows_increments() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -27,12 +22,12 @@ def test_day02_samples():
     assert test.final_depth_with_aim() == 900
 
 
-def test_day02():
+def test_day02(private_aoc):
     from aoc2021.day02.d02 import Dive
 
-    test = Dive(f"{input_folder}/aoc2021_day02.txt")
-    assert test.final_depth() == 1989014
-    assert test.final_depth_with_aim() == 2006917119
+    test = Dive(private_aoc.input_file)
+    assert test.final_depth() == private_aoc.answer(1)
+    assert test.final_depth_with_aim() == private_aoc.answer(2)
 
 
 def test_day03_samples():
@@ -43,12 +38,12 @@ def test_day03_samples():
     assert test.life_support_rating() == 230
 
 
-def test_day03():
+def test_day03(private_aoc):
     from aoc2021.day03.d03 import BinaryDiagnostic
 
-    test = BinaryDiagnostic(f"{input_folder}/aoc2021_day03.txt")
-    assert test.power_consumption() == 3847100
-    assert test.life_support_rating() == 4105235
+    test = BinaryDiagnostic(private_aoc.input_file)
+    assert test.power_consumption() == private_aoc.answer(1)
+    assert test.life_support_rating() == private_aoc.answer(2)
 
 
 def test_day04_samples():
@@ -59,12 +54,12 @@ def test_day04_samples():
     assert test.last_winning_board_score() == 1924
 
 
-def test_day04():
+def test_day04(private_aoc):
     from aoc2021.day04.d04 import GiantSquid
 
-    test = GiantSquid(f"{input_folder}/aoc2021_day04.txt")
-    assert test.first_winning_board_score() == 28082
-    assert test.last_winning_board_score() == 8224
+    test = GiantSquid(private_aoc.input_file)
+    assert test.first_winning_board_score() == private_aoc.answer(1)
+    assert test.last_winning_board_score() == private_aoc.answer(2)
 
 
 def test_day05_samples():
@@ -75,12 +70,12 @@ def test_day05_samples():
     assert test.count_overlaps(keep_diag=True) == 12
 
 
-def test_day05():
+def test_day05(private_aoc):
     from aoc2021.day05.d05 import HydrothermalVenture
 
-    test = HydrothermalVenture(f"{input_folder}/aoc2021_day05.txt")
-    assert test.count_overlaps(keep_diag=False) == 5698
-    assert test.count_overlaps(keep_diag=True) == 15463
+    test = HydrothermalVenture(private_aoc.input_file)
+    assert test.count_overlaps(keep_diag=False) == private_aoc.answer(1)
+    assert test.count_overlaps(keep_diag=True) == private_aoc.answer(2)
 
 
 def test_day06_samples():
@@ -92,12 +87,12 @@ def test_day06_samples():
     assert test.lanternfish_count(256) == 26984457539
 
 
-def test_day06():
+def test_day06(private_aoc):
     from aoc2021.day06.d06 import Lanternfish
 
-    test = Lanternfish(f"{input_folder}/aoc2021_day06.txt")
-    assert test.lanternfish_count(80) == 396210
-    assert test.lanternfish_count(256) == 1770823541496
+    test = Lanternfish(private_aoc.input_file)
+    assert test.lanternfish_count(80) == private_aoc.answer(1)
+    assert test.lanternfish_count(256) == private_aoc.answer(2)
 
 
 def test_day07_samples():
@@ -108,12 +103,12 @@ def test_day07_samples():
     assert test.least_needed_fuel_to_align(constant_rate=False) == 168
 
 
-def test_day07():
+def test_day07(private_aoc):
     from aoc2021.day07.d07 import TreacheryOfWhales
 
-    test = TreacheryOfWhales(f"{input_folder}/aoc2021_day07.txt")
-    assert test.least_needed_fuel_to_align(constant_rate=True) == 356992
-    assert test.least_needed_fuel_to_align(constant_rate=False) == 101268110
+    test = TreacheryOfWhales(private_aoc.input_file)
+    assert test.least_needed_fuel_to_align(constant_rate=True) == private_aoc.answer(1)
+    assert test.least_needed_fuel_to_align(constant_rate=False) == private_aoc.answer(2)
 
 
 def test_day08_samples():
@@ -127,12 +122,12 @@ def test_day08_samples():
     assert test.sum_of_all_output_values() == 61229
 
 
-def test_day08():
+def test_day08(private_aoc):
     from aoc2021.day08.d08 import SevenSegmentSearch
 
-    test = SevenSegmentSearch(f"{input_folder}/aoc2021_day08.txt")
-    assert test.count_simple_digits() == 383
-    assert test.sum_of_all_output_values() == 998900
+    test = SevenSegmentSearch(private_aoc.input_file)
+    assert test.count_simple_digits() == private_aoc.answer(1)
+    assert test.sum_of_all_output_values() == private_aoc.answer(2)
 
 
 def test_day09_samples():
@@ -143,12 +138,12 @@ def test_day09_samples():
     assert test.three_largest_basins() == 1134
 
 
-def test_day09():
+def test_day09(private_aoc):
     from aoc2021.day09.d09 import SmokeBasin
 
-    test = SmokeBasin(f"{input_folder}/aoc2021_day09.txt")
-    assert test.sum_of_low_point_risk_levels() == 444
-    assert test.three_largest_basins() == 1168440
+    test = SmokeBasin(private_aoc.input_file)
+    assert test.sum_of_low_point_risk_levels() == private_aoc.answer(1)
+    assert test.three_largest_basins() == private_aoc.answer(2)
 
 
 def test_day10_samples():
@@ -159,12 +154,12 @@ def test_day10_samples():
     assert test.middle_incomplete_score() == 288957
 
 
-def test_day10():
+def test_day10(private_aoc):
     from aoc2021.day10.d10 import SyntaxScoring
 
-    test = SyntaxScoring(f"{input_folder}/aoc2021_day10.txt")
-    assert test.total_syntax_error_score() == 367059
-    assert test.middle_incomplete_score() == 1952146692
+    test = SyntaxScoring(private_aoc.input_file)
+    assert test.total_syntax_error_score() == private_aoc.answer(1)
+    assert test.middle_incomplete_score() == private_aoc.answer(2)
 
 
 def test_day11_samples():
@@ -178,12 +173,12 @@ def test_day11_samples():
     assert test.first_step_of_all_flash() == 195
 
 
-def test_day11():
+def test_day11(private_aoc):
     from aoc2021.day11.d11 import DumboOctopus
 
-    test = DumboOctopus(f"{input_folder}/aoc2021_day11.txt")
-    assert test.flash_count() == 1705
-    assert test.first_step_of_all_flash() == 265
+    test = DumboOctopus(private_aoc.input_file)
+    assert test.flash_count() == private_aoc.answer(1)
+    assert test.first_step_of_all_flash() == private_aoc.answer(2)
 
 
 def test_day12_samples():
@@ -202,12 +197,12 @@ def test_day12_samples():
     assert test.path_count(allowed_repeats=1) == 3509
 
 
-def test_day12():
+def test_day12(private_aoc):
     from aoc2021.day12.d12 import PassagePathing
 
-    test = PassagePathing(f"{input_folder}/aoc2021_day12.txt")
-    assert test.path_count(allowed_repeats=0) == 4970
-    assert test.path_count(allowed_repeats=1) == 137948
+    test = PassagePathing(private_aoc.input_file)
+    assert test.path_count(allowed_repeats=0) == private_aoc.answer(1)
+    assert test.path_count(allowed_repeats=1) == private_aoc.answer(2)
 
 
 def test_day13_samples():
@@ -218,18 +213,13 @@ def test_day13_samples():
     assert test.code_after_all_folds() == "#####\n#...#\n#...#\n#...#\n#####"
 
 
-def test_day13():
+def test_day13(private_aoc):
     from aoc2021.day13.d13 import TransparentOrigami
 
-    test = TransparentOrigami(f"{input_folder}/aoc2021_day13.txt")
-    assert test.point_count_after_first_fold() == 664
+    test = TransparentOrigami(private_aoc.input_file)
+    assert test.point_count_after_first_fold() == private_aoc.answer(1)
     assert test.code_after_all_folds() == (
-        "####.####...##.#..#.####.#....###..#...\n"
-        "#....#.......#.#.#.....#.#....#..#.#...\n"
-        "###..###.....#.##.....#..#....###..#...\n"
-        "#....#.......#.#.#...#...#....#..#.#...\n"
-        "#....#....#..#.#.#..#....#....#..#.#...\n"
-        "####.#.....##..#..#.####.####.###..####"
+        private_aoc.answer(2)
     )
 
 
@@ -243,12 +233,12 @@ def test_day14_samples():
     assert test.quantity_difference_between_most_and_least_common(steps=40) == 2188189693529
 
 
-def test_day14():
+def test_day14(private_aoc):
     from aoc2021.day14.d14 import ExtendedPolymerization
 
-    test = ExtendedPolymerization(f"{input_folder}/aoc2021_day14.txt")
-    assert test.quantity_difference_between_most_and_least_common(steps=10) == 2975
-    assert test.quantity_difference_between_most_and_least_common(steps=40) == 3015383850689
+    test = ExtendedPolymerization(private_aoc.input_file)
+    assert test.quantity_difference_between_most_and_least_common(steps=10) == private_aoc.answer(1)
+    assert test.quantity_difference_between_most_and_least_common(steps=40) == private_aoc.answer(2)
 
 
 def test_day15_samples():
@@ -259,12 +249,12 @@ def test_day15_samples():
     assert test.lowest_total_risk(extend_map=True) == 315
 
 
-def test_day15():
+def test_day15(private_aoc):
     from aoc2021.day15.d15 import Chiton
 
-    test = Chiton(f"{input_folder}/aoc2021_day15.txt")
-    assert test.lowest_total_risk(extend_map=False) == 562
-    assert test.lowest_total_risk(extend_map=True) == 2874
+    test = Chiton(private_aoc.input_file)
+    assert test.lowest_total_risk(extend_map=False) == private_aoc.answer(1)
+    assert test.lowest_total_risk(extend_map=True) == private_aoc.answer(2)
 
 
 def test_day16_samples():
@@ -287,12 +277,12 @@ def test_day16_samples():
     assert PacketDecoder("./python/aoc2021/day16/sample13.txt").root_packet_value() == 1
 
 
-def test_day16():
+def test_day16(private_aoc):
     from aoc2021.day16.d16 import PacketDecoder
 
-    test = PacketDecoder(f"{input_folder}/aoc2021_day16.txt")
-    assert test.sum_of_packet_versions == 883
-    assert test.root_packet_value() == 1675198555015
+    test = PacketDecoder(private_aoc.input_file)
+    assert test.sum_of_packet_versions == private_aoc.answer(1)
+    assert test.root_packet_value() == private_aoc.answer(2)
 
 
 def test_day17_samples():
@@ -303,12 +293,12 @@ def test_day17_samples():
     assert test.shot_count == 112
 
 
-def test_day17():
+def test_day17(private_aoc):
     from aoc2021.day17.d17 import TrickShot
 
-    test = TrickShot(f"{input_folder}/aoc2021_day17.txt")
-    assert test.highest_y == 3916
-    assert test.shot_count == 2986
+    test = TrickShot(private_aoc.input_file)
+    assert test.highest_y == private_aoc.answer(1)
+    assert test.shot_count == private_aoc.answer(2)
 
 
 def test_day18_samples():
@@ -319,12 +309,12 @@ def test_day18_samples():
     assert test.max_sum_of_pairs() == 3993
 
 
-def test_day18():
+def test_day18(private_aoc):
     from aoc2021.day18.d18 import Snailfish
 
-    test = Snailfish(f"{input_folder}/aoc2021_day18.txt")
-    assert test.final_sum() == 4008
-    assert test.max_sum_of_pairs() == 4667
+    test = Snailfish(private_aoc.input_file)
+    assert test.final_sum() == private_aoc.answer(1)
+    assert test.max_sum_of_pairs() == private_aoc.answer(2)
 
 
 def test_day19_samples():
@@ -335,12 +325,12 @@ def test_day19_samples():
     assert test1.max_distance_between_scanners() == 3621
 
 
-def test_day19():
+def test_day19(private_aoc):
     from aoc2021.day19.d19 import BeaconScanner
 
-    test1 = BeaconScanner(f"{input_folder}/aoc2021_day19.txt")
-    assert test1.count_all_beacons() == 313
-    assert test1.max_distance_between_scanners() == 10656
+    test1 = BeaconScanner(private_aoc.input_file)
+    assert test1.count_all_beacons() == private_aoc.answer(1)
+    assert test1.max_distance_between_scanners() == private_aoc.answer(2)
 
 
 def test_day20_samples():
@@ -351,12 +341,12 @@ def test_day20_samples():
     assert test1.enhance(50) == 3351
 
 
-def test_day20():
+def test_day20(private_aoc):
     from aoc2021.day20.d20 import TrenchMap
 
-    test1 = TrenchMap(f"{input_folder}/aoc2021_day20.txt")
-    assert test1.enhance(2) == 4873
-    assert test1.enhance(50) == 16394
+    test1 = TrenchMap(private_aoc.input_file)
+    assert test1.enhance(2) == private_aoc.answer(1)
+    assert test1.enhance(50) == private_aoc.answer(2)
 
 
 def test_day21_samples():
@@ -367,12 +357,12 @@ def test_day21_samples():
     assert test.quantum_dice() == 444356092776315
 
 
-def test_day21():
+def test_day21(private_aoc):
     from aoc2021.day21.d21 import DiracDice
 
-    puzzle = DiracDice(f"{input_folder}/aoc2021_day21.txt")
-    assert puzzle.deterministic_dice() == 412344
-    assert puzzle.quantum_dice() == 214924284932572
+    puzzle = DiracDice(private_aoc.input_file)
+    assert puzzle.deterministic_dice() == private_aoc.answer(1)
+    assert puzzle.quantum_dice() == private_aoc.answer(2)
 
 
 def test_day22_samples():
@@ -387,12 +377,12 @@ def test_day22_samples():
     assert test3.on_cube_count() == 2758514936282235
 
 
-def test_day22():
+def test_day22(private_aoc):
     from aoc2021.day22.d22 import ReactorReboot
 
-    puzzle = ReactorReboot(f"{input_folder}/aoc2021_day22.txt")
-    assert puzzle.on_cube_count(is_init=True) == 543306
-    assert puzzle.on_cube_count() == 1285501151402480
+    puzzle = ReactorReboot(private_aoc.input_file)
+    assert puzzle.on_cube_count(is_init=True) == private_aoc.answer(1)
+    assert puzzle.on_cube_count() == private_aoc.answer(2)
 
 
 def test_day23_samples():
@@ -403,9 +393,9 @@ def test_day23_samples():
     assert test1.search_minimum_energy(insert_extra=True) == 44169
 
 
-def test_day23():
+def test_day23(private_aoc):
     from aoc2021.day23.d23 import Amphipod
 
-    puzzle = Amphipod(f"{input_folder}/aoc2021_day23.txt")
-    assert puzzle.search_minimum_energy(insert_extra=False) == 14546
-    assert puzzle.search_minimum_energy(insert_extra=True) == 42308
+    puzzle = Amphipod(private_aoc.input_file)
+    assert puzzle.search_minimum_energy(insert_extra=False) == private_aoc.answer(1)
+    assert puzzle.search_minimum_energy(insert_extra=True) == private_aoc.answer(2)

@@ -1,8 +1,3 @@
-import os
-
-input_folder = os.environ.get("aoc_inputs")
-
-
 def test_day01_samples():
     from aoc2020.day01.d01 import ReportRepair
 
@@ -11,12 +6,12 @@ def test_day01_samples():
     assert test.multiplication_of_three() == 241861950
 
 
-def test_day01():
+def test_day01(private_aoc):
     from aoc2020.day01.d01 import ReportRepair
 
-    test = ReportRepair(f"{input_folder}/aoc2020_day01.txt")
-    assert test.multiplication_of_two() == 494475
-    assert test.multiplication_of_three() == 267520550
+    test = ReportRepair(private_aoc.input_file)
+    assert test.multiplication_of_two() == private_aoc.answer(1)
+    assert test.multiplication_of_three() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -27,12 +22,12 @@ def test_day02_samples():
     assert test.valid_passwords_position() == 1
 
 
-def test_day02():
+def test_day02(private_aoc):
     from aoc2020.day02.d02 import PasswordPhilosophy
 
-    test = PasswordPhilosophy(f"{input_folder}/aoc2020_day02.txt")
-    assert test.valid_passwords_count() == 398
-    assert test.valid_passwords_position() == 562
+    test = PasswordPhilosophy(private_aoc.input_file)
+    assert test.valid_passwords_count() == private_aoc.answer(1)
+    assert test.valid_passwords_position() == private_aoc.answer(2)
 
 
 def test_day03_samples():
@@ -43,12 +38,12 @@ def test_day03_samples():
     assert test.multiplication_of_tree_counts_for_all_slopes() == 336
 
 
-def test_day03():
+def test_day03(private_aoc):
     from aoc2020.day03.d03 import TobogganTrajectory
 
-    test = TobogganTrajectory(f"{input_folder}/aoc2020_day03.txt")
-    assert test.tree_count() == 211
-    assert test.multiplication_of_tree_counts_for_all_slopes() == 3584591857
+    test = TobogganTrajectory(private_aoc.input_file)
+    assert test.tree_count() == private_aoc.answer(1)
+    assert test.multiplication_of_tree_counts_for_all_slopes() == private_aoc.answer(2)
 
 
 def test_day04_samples():
@@ -62,12 +57,12 @@ def test_day04_samples():
     assert test.fully_valid_passports() == 4
 
 
-def test_day04():
+def test_day04(private_aoc):
     from aoc2020.day04.d04 import PassportProcessing
 
-    test = PassportProcessing(f"{input_folder}/aoc2020_day04.txt")
-    assert test.passports_with_required_fields() == 192
-    assert test.fully_valid_passports() == 101
+    test = PassportProcessing(private_aoc.input_file)
+    assert test.passports_with_required_fields() == private_aoc.answer(1)
+    assert test.fully_valid_passports() == private_aoc.answer(2)
 
 
 def test_day05_samples():
@@ -79,12 +74,12 @@ def test_day05_samples():
     assert test.maximum_seat_id() == 820
 
 
-def test_day05():
+def test_day05(private_aoc):
     from aoc2020.day05.d05 import BinaryBoarding
 
-    test = BinaryBoarding(f"{input_folder}/aoc2020_day05.txt")
-    assert test.maximum_seat_id() == 991
-    assert test.id_of_my_seat() == 534
+    test = BinaryBoarding(private_aoc.input_file)
+    assert test.maximum_seat_id() == private_aoc.answer(1)
+    assert test.id_of_my_seat() == private_aoc.answer(2)
 
 
 def test_day06_samples():
@@ -95,12 +90,12 @@ def test_day06_samples():
     assert test.count_everyone_answered() == 6
 
 
-def test_day06():
+def test_day06(private_aoc):
     from aoc2020.day06.d06 import CustomCustoms
 
-    test = CustomCustoms(f"{input_folder}/aoc2020_day06.txt")
-    assert test.count_anyone_answered() == 6911
-    assert test.count_everyone_answered() == 3473
+    test = CustomCustoms(private_aoc.input_file)
+    assert test.count_anyone_answered() == private_aoc.answer(1)
+    assert test.count_everyone_answered() == private_aoc.answer(2)
 
 
 def test_day07_samples():
@@ -113,12 +108,12 @@ def test_day07_samples():
     assert test.number_of_bags_inside_a_shiny_gold() == 126
 
 
-def test_day07():
+def test_day07(private_aoc):
     from aoc2020.day07.d07 import HandyHaversacks
 
-    test = HandyHaversacks(f"{input_folder}/aoc2020_day07.txt")
-    assert test.bag_colors_containing_shiny_gold() == 372
-    assert test.number_of_bags_inside_a_shiny_gold() == 8015
+    test = HandyHaversacks(private_aoc.input_file)
+    assert test.bag_colors_containing_shiny_gold() == private_aoc.answer(1)
+    assert test.number_of_bags_inside_a_shiny_gold() == private_aoc.answer(2)
 
 
 def test_day08_samples():
@@ -129,12 +124,12 @@ def test_day08_samples():
     assert test.acc_value_after_proper_termination() == 8
 
 
-def test_day08():
+def test_day08(private_aoc):
     from aoc2020.day08.d08 import HandheldHalting
 
-    test = HandheldHalting(f"{input_folder}/aoc2020_day08.txt")
-    assert test.acc_value_before_looping() == 1930
-    assert test.acc_value_after_proper_termination() == 1688
+    test = HandheldHalting(private_aoc.input_file)
+    assert test.acc_value_before_looping() == private_aoc.answer(1)
+    assert test.acc_value_after_proper_termination() == private_aoc.answer(2)
 
 
 def test_day09_samples():
@@ -145,12 +140,12 @@ def test_day09_samples():
     assert test.encryption_weakness() == 62
 
 
-def test_day09():
+def test_day09(private_aoc):
     from aoc2020.day09.d09 import EncodingError
 
-    test = EncodingError(f"{input_folder}/aoc2020_day09.txt")
-    assert test.first_invalid == 400480901
-    assert test.encryption_weakness() == 67587168
+    test = EncodingError(private_aoc.input_file)
+    assert test.first_invalid == private_aoc.answer(1)
+    assert test.encryption_weakness() == private_aoc.answer(2)
 
 
 def test_day10_samples():
@@ -164,12 +159,12 @@ def test_day10_samples():
     assert test.count_all_possible_ways() == 19208
 
 
-def test_day10():
+def test_day10(private_aoc):
     from aoc2020.day10.d10 import AdapterArray
 
-    test = AdapterArray(f"{input_folder}/aoc2020_day10.txt")
-    assert test.difference_count_multiplications() == 2100
-    assert test.count_all_possible_ways() == 16198260678656
+    test = AdapterArray(private_aoc.input_file)
+    assert test.difference_count_multiplications() == private_aoc.answer(1)
+    assert test.count_all_possible_ways() == private_aoc.answer(2)
 
 
 def test_day11_samples():
@@ -180,12 +175,12 @@ def test_day11_samples():
     assert test.occupied_seats_after_equilibrium(True) == 26
 
 
-def test_day11():
+def test_day11(private_aoc):
     from aoc2020.day11.d11 import SeatingSystem
 
-    test = SeatingSystem(f"{input_folder}/aoc2020_day11.txt")
-    assert test.occupied_seats_after_equilibrium(False) == 2283
-    assert test.occupied_seats_after_equilibrium(True) == 2054
+    test = SeatingSystem(private_aoc.input_file)
+    assert test.occupied_seats_after_equilibrium(False) == private_aoc.answer(1)
+    assert test.occupied_seats_after_equilibrium(True) == private_aoc.answer(2)
 
 
 def test_day12_samples():
@@ -196,12 +191,12 @@ def test_day12_samples():
     assert test.move_ship_with_waypoint() == 286
 
 
-def test_day12():
+def test_day12(private_aoc):
     from aoc2020.day12.d12 import RainRisk
 
-    test = RainRisk(f"{input_folder}/aoc2020_day12.txt")
-    assert test.move_ship() == 521
-    assert test.move_ship_with_waypoint() == 22848
+    test = RainRisk(private_aoc.input_file)
+    assert test.move_ship() == private_aoc.answer(1)
+    assert test.move_ship_with_waypoint() == private_aoc.answer(2)
 
 
 def test_day13_samples():
@@ -216,12 +211,12 @@ def test_day13_samples():
     assert ShuttleSearch("./python/aoc2020/day13/sample6.txt").earliest_match_time() == 1202161486
 
 
-def test_day13():
+def test_day13(private_aoc):
     from aoc2020.day13.d13 import ShuttleSearch
 
-    test = ShuttleSearch(f"{input_folder}/aoc2020_day13.txt")
-    assert test.earliest_bus() == 261
-    assert test.earliest_match_time() == 807435693182510
+    test = ShuttleSearch(private_aoc.input_file)
+    assert test.earliest_bus() == private_aoc.answer(1)
+    assert test.earliest_match_time() == private_aoc.answer(2)
 
 
 def test_day14_samples():
@@ -235,16 +230,16 @@ def test_day14_samples():
     assert DockingDataStr("./python/aoc2020/day14/sample2.txt").sum_after_address_decode() == 208
 
 
-def test_day14():
+def test_day14(private_aoc):
     from aoc2020.day14.d14 import DockingData
     from aoc2020.day14.d14_str import DockingData as DockingDataStr
 
-    test = DockingData(f"{input_folder}/aoc2020_day14.txt")
-    assert test.sum_after_value_decode() == 11501064782628
-    assert test.sum_after_address_decode() == 5142195937660
-    test = DockingDataStr(f"{input_folder}/aoc2020_day14.txt")
-    assert test.sum_after_value_decode() == 11501064782628
-    assert test.sum_after_address_decode() == 5142195937660
+    test = DockingData(private_aoc.input_file)
+    assert test.sum_after_value_decode() == private_aoc.answer(1)
+    assert test.sum_after_address_decode() == private_aoc.answer(2)
+    test = DockingDataStr(private_aoc.input_file)
+    assert test.sum_after_value_decode() == private_aoc.answer(1)
+    assert test.sum_after_address_decode() == private_aoc.answer(2)
 
 
 def test_day15_samples():
@@ -273,12 +268,12 @@ def test_day15_samples():
     assert test.whats_nth_spoken_number(30000000) == 362
 
 
-def test_day15():
+def test_day15(private_aoc):
     from aoc2020.day15.d15 import RambunctiousRecitation
 
-    test = RambunctiousRecitation(f"{input_folder}/aoc2020_day15.txt")
-    assert test.whats_nth_spoken_number(2020) == 1325
-    assert test.whats_nth_spoken_number(30000000) == 59006
+    test = RambunctiousRecitation(private_aoc.input_file)
+    assert test.whats_nth_spoken_number(2020) == private_aoc.answer(1)
+    assert test.whats_nth_spoken_number(30000000) == private_aoc.answer(2)
 
 
 def test_day16_samples():
@@ -288,12 +283,12 @@ def test_day16_samples():
     assert test.ticket_scanning_error_rate == 71
 
 
-def test_day16():
+def test_day16(private_aoc):
     from aoc2020.day16.d16 import TicketTranslation
 
-    test = TicketTranslation(f"{input_folder}/aoc2020_day16.txt")
-    assert test.ticket_scanning_error_rate == 23009
-    assert test.departure == 10458887314153
+    test = TicketTranslation(private_aoc.input_file)
+    assert test.ticket_scanning_error_rate == private_aoc.answer(1)
+    assert test.departure == private_aoc.answer(2)
 
 
 def test_day17_samples():
@@ -303,12 +298,12 @@ def test_day17_samples():
     assert ConwayCubes("./python/aoc2020/day17/sample1.txt").calculate_active_cubes_in_4D() == 848
 
 
-def test_day17():
+def test_day17(private_aoc):
     from aoc2020.day17.d17 import ConwayCubes
 
-    test = ConwayCubes(f"{input_folder}/aoc2020_day17.txt")
-    assert test.calculate_active_cubes_in_3D() == 448
-    assert test.calculate_active_cubes_in_4D() == 2400
+    test = ConwayCubes(private_aoc.input_file)
+    assert test.calculate_active_cubes_in_3D() == private_aoc.answer(1)
+    assert test.calculate_active_cubes_in_4D() == private_aoc.answer(2)
 
 
 def test_day18_samples():
@@ -326,12 +321,12 @@ def test_day18_samples():
     assert OperationOrder("./python/aoc2020/day18/sample5.txt").homework_advanced() == 23340
 
 
-def test_day18():
+def test_day18(private_aoc):
     from aoc2020.day18.d18 import OperationOrder
 
-    test = OperationOrder(f"{input_folder}/aoc2020_day18.txt")
-    assert test.homework() == 650217205854
-    assert test.homework_advanced() == 20394514442037
+    test = OperationOrder(private_aoc.input_file)
+    assert test.homework() == private_aoc.answer(1)
+    assert test.homework_advanced() == private_aoc.answer(2)
 
 
 def test_day19_samples():
@@ -348,18 +343,18 @@ def test_day19_samples():
     assert MonsterMessagesLark("./python/aoc2020/day19/sample2.txt").count_matching_looped() == 12
 
 
-def test_day19():
+def test_day19(private_aoc):
     from aoc2020.day19.d19 import MonsterMessages
 
-    test = MonsterMessages(f"{input_folder}/aoc2020_day19.txt")
-    assert test.count_matching_simple() == 142
-    assert test.count_matching_looped() == 294
+    test = MonsterMessages(private_aoc.input_file)
+    assert test.count_matching_simple() == private_aoc.answer(1)
+    assert test.count_matching_looped() == private_aoc.answer(2)
 
     from aoc2020.day19.d19_lark import MonsterMessages as MonsterMessagesLark
 
-    test = MonsterMessagesLark(f"{input_folder}/aoc2020_day19.txt")
-    assert test.count_matching_simple() == 142
-    assert test.count_matching_looped() == 294
+    test = MonsterMessagesLark(private_aoc.input_file)
+    assert test.count_matching_simple() == private_aoc.answer(1)
+    assert test.count_matching_looped() == private_aoc.answer(2)
 
 
 def test_day20_samples():
@@ -370,12 +365,12 @@ def test_day20_samples():
     assert test.habitats_water_roughness() == 273
 
 
-def test_day20():
+def test_day20(private_aoc):
     from aoc2020.day20.d20 import JurassicJigsaw
 
-    test = JurassicJigsaw(f"{input_folder}/aoc2020_day20.txt")
-    assert test.find_corner_ids() == 7901522557967
-    assert test.habitats_water_roughness() == 2476
+    test = JurassicJigsaw(private_aoc.input_file)
+    assert test.find_corner_ids() == private_aoc.answer(1)
+    assert test.habitats_water_roughness() == private_aoc.answer(2)
 
 
 def test_day21_samples():
@@ -386,14 +381,14 @@ def test_day21_samples():
     assert test.canonical_dangerous_ingredient_list() == "mxmxvkd,sqjhc,fvjkl"
 
 
-def test_day21():
+def test_day21(private_aoc):
     from aoc2020.day21.d21 import AllergenAssessment
 
-    test = AllergenAssessment(f"{input_folder}/aoc2020_day21.txt")
-    assert test.no_allergen_ingredient_count() == 2098
+    test = AllergenAssessment(private_aoc.input_file)
+    assert test.no_allergen_ingredient_count() == private_aoc.answer(1)
     assert (
         test.canonical_dangerous_ingredient_list()
-        == "ppdplc,gkcplx,ktlh,msfmt,dqsbql,mvqkdj,ggsz,hbhsx"
+        == private_aoc.answer(2)
     )
 
 
@@ -405,12 +400,12 @@ def test_day22_samples():
     assert test.result_of_combat(recursive=True) == 291
 
 
-def test_day22():
+def test_day22(private_aoc):
     from aoc2020.day22.d22 import CrabCombat
 
-    test = CrabCombat(f"{input_folder}/aoc2020_day22.txt")
-    assert test.result_of_combat() == 35013
-    assert test.result_of_combat(recursive=True) == 32806
+    test = CrabCombat(private_aoc.input_file)
+    assert test.result_of_combat() == private_aoc.answer(1)
+    assert test.result_of_combat(recursive=True) == private_aoc.answer(2)
 
 
 def test_day23_samples():
@@ -422,12 +417,12 @@ def test_day23_samples():
     assert test.crab_mix_many() == 149245887792
 
 
-def test_day23():
+def test_day23(private_aoc):
     from aoc2020.day23.d23 import CrabCups
 
-    test = CrabCups(f"{input_folder}/aoc2020_day23.txt")
-    assert test.crab_mix_simple() == 49576328
-    assert test.crab_mix_many() == 511780369955
+    test = CrabCups(private_aoc.input_file)
+    assert test.crab_mix_simple() == private_aoc.answer(1)
+    assert test.crab_mix_many() == private_aoc.answer(2)
 
 
 def test_day24_samples():
@@ -438,12 +433,12 @@ def test_day24_samples():
     assert test.black_count_after_100_days() == 2208
 
 
-def test_day24():
+def test_day24(private_aoc):
     from aoc2020.day24.d24 import LobbyLayout
 
-    test = LobbyLayout(f"{input_folder}/aoc2020_day24.txt")
-    assert test.black_count_after_instructions() == 377
-    assert test.black_count_after_100_days() == 4231
+    test = LobbyLayout(private_aoc.input_file)
+    assert test.black_count_after_instructions() == private_aoc.answer(1)
+    assert test.black_count_after_100_days() == private_aoc.answer(2)
 
 
 def test_day25_samples():
@@ -453,8 +448,8 @@ def test_day25_samples():
     assert test.encryption_key() == 14897079
 
 
-def test_day25():
+def test_day25(private_aoc):
     from aoc2020.day25.d25 import ComboBreaker
 
-    test = ComboBreaker(f"{input_folder}/aoc2020_day25.txt")
-    assert test.encryption_key() == 6011069
+    test = ComboBreaker(private_aoc.input_file)
+    assert test.encryption_key() == private_aoc.answer(1)

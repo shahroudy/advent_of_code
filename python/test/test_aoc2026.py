@@ -1,8 +1,3 @@
-import os
-
-input_folder = os.environ.get("aoc_inputs")
-
-
 def test_day01_samples():
     from aoc2026.day01.d01 import DustyShed
 
@@ -11,12 +6,12 @@ def test_day01_samples():
     assert test.least_common_IDs() == 193050
 
 
-def test_day01():
+def test_day01(private_aoc):
     from aoc2026.day01.d01 import DustyShed
 
-    test = DustyShed(f"{input_folder}/aoc2026_day01.txt")
-    assert test.most_common_IDs() == 281965740
-    assert test.least_common_IDs() == 143638748
+    test = DustyShed(private_aoc.input_file)
+    assert test.most_common_IDs() == private_aoc.answer(1)
+    assert test.least_common_IDs() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -33,9 +28,9 @@ def test_day02_samples():
     assert FulminatingFarmland("./python/aoc2026/day02/sample8.txt").max_robot_travel() == 103
 
 
-def test_day02():
+def test_day02(private_aoc):
     from aoc2026.day02.d02 import FulminatingFarmland
 
-    test = FulminatingFarmland(f"{input_folder}/aoc2026_day02.txt")
-    assert test.robot_travel() == 3665
-    assert test.max_robot_travel() == 6031
+    test = FulminatingFarmland(private_aoc.input_file)
+    assert test.robot_travel() == private_aoc.answer(1)
+    assert test.max_robot_travel() == private_aoc.answer(2)

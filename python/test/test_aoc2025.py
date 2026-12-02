@@ -1,8 +1,3 @@
-import os
-
-input_folder = os.environ.get("aoc_inputs")
-
-
 def test_day01_samples():
     from aoc2025.day01.d01 import SecretEntrance
 
@@ -11,12 +6,12 @@ def test_day01_samples():
     assert test.count_zero_passes() == 6
 
 
-def test_day01():
+def test_day01(private_aoc):
     from aoc2025.day01.d01 import SecretEntrance
 
-    test = SecretEntrance(f"{input_folder}/aoc2025_day01.txt")
-    assert test.count_zero_ends() == 1135
-    assert test.count_zero_passes() == 6558
+    test = SecretEntrance(private_aoc.input_file)
+    assert test.count_zero_ends() == private_aoc.answer(1)
+    assert test.count_zero_passes() == private_aoc.answer(2)
 
 
 def test_day02_samples():
@@ -27,12 +22,12 @@ def test_day02_samples():
     assert test.sum_of_invalid_ids(only_twice=False) == 4174379265
 
 
-def test_day02():
+def test_day02(private_aoc):
     from aoc2025.day02.d02 import GiftShop
 
-    test = GiftShop(f"{input_folder}/aoc2025_day02.txt")
-    assert test.sum_of_invalid_ids(only_twice=True) == 28846518423
-    assert test.sum_of_invalid_ids(only_twice=False) == 31578210022
+    test = GiftShop(private_aoc.input_file)
+    assert test.sum_of_invalid_ids(only_twice=True) == private_aoc.answer(1)
+    assert test.sum_of_invalid_ids(only_twice=False) == private_aoc.answer(2)
 
 
 def test_day03_samples():
@@ -43,12 +38,12 @@ def test_day03_samples():
     assert test.maximum_joltage(12) == 3121910778619
 
 
-def test_day03():
+def test_day03(private_aoc):
     from aoc2025.day03.d03 import Lobby
 
-    test = Lobby(f"{input_folder}/aoc2025_day03.txt")
-    assert test.maximum_joltage(2) == 17100
-    assert test.maximum_joltage(12) == 170418192256861
+    test = Lobby(private_aoc.input_file)
+    assert test.maximum_joltage(2) == private_aoc.answer(1)
+    assert test.maximum_joltage(12) == private_aoc.answer(2)
 
 
 def test_day04_samples():
@@ -59,12 +54,12 @@ def test_day04_samples():
     assert test.number_of_removed_rolls() == 43
 
 
-def test_day04():
+def test_day04(private_aoc):
     from aoc2025.day04.d04 import PrintingDepartment
 
-    test = PrintingDepartment(f"{input_folder}/aoc2025_day04.txt")
-    assert test.number_of_accessible_rolls() == 1344
-    assert test.number_of_removed_rolls() == 8112
+    test = PrintingDepartment(private_aoc.input_file)
+    assert test.number_of_accessible_rolls() == private_aoc.answer(1)
+    assert test.number_of_removed_rolls() == private_aoc.answer(2)
 
 
 def test_day05_samples():
@@ -75,12 +70,12 @@ def test_day05_samples():
     assert test.all_fresh_ingredients_count() == 14
 
 
-def test_day05():
+def test_day05(private_aoc):
     from aoc2025.day05.d05 import Cafeteria
 
-    test = Cafeteria(f"{input_folder}/aoc2025_day05.txt")
-    assert test.available_fresh_ingredients_count() == 623
-    assert test.all_fresh_ingredients_count() == 353507173555373
+    test = Cafeteria(private_aoc.input_file)
+    assert test.available_fresh_ingredients_count() == private_aoc.answer(1)
+    assert test.all_fresh_ingredients_count() == private_aoc.answer(2)
 
 
 def test_day06_samples():
@@ -91,12 +86,12 @@ def test_day06_samples():
     assert test.grand_total(True) == 3263827
 
 
-def test_day06():
+def test_day06(private_aoc):
     from aoc2025.day06.d06 import TrashCompactor
 
-    test = TrashCompactor(f"{input_folder}/aoc2025_day06.txt")
-    assert test.grand_total(False) == 4693159084994
-    assert test.grand_total(True) == 11643736116335
+    test = TrashCompactor(private_aoc.input_file)
+    assert test.grand_total(False) == private_aoc.answer(1)
+    assert test.grand_total(True) == private_aoc.answer(2)
 
 
 def test_day07_samples():
@@ -107,12 +102,12 @@ def test_day07_samples():
     assert test.total_paths == 40
 
 
-def test_day07():
+def test_day07(private_aoc):
     from aoc2025.day07.d07 import Laboratories
 
-    test = Laboratories(f"{input_folder}/aoc2025_day07.txt")
-    assert test.splits == 1562
-    assert test.total_paths == 24292631346665
+    test = Laboratories(private_aoc.input_file)
+    assert test.splits == private_aoc.answer(1)
+    assert test.total_paths == private_aoc.answer(2)
 
 
 def test_day08_samples():
@@ -123,12 +118,12 @@ def test_day08_samples():
     assert test.last_connection == 25272
 
 
-def test_day08():
+def test_day08(private_aoc):
     from aoc2025.day08.d08 import Playground
 
-    test = Playground(f"{input_folder}/aoc2025_day08.txt", observe_at_step=1000)
-    assert test.three_largest_sizes == 133574
-    assert test.last_connection == 2435100380
+    test = Playground(private_aoc.input_file, observe_at_step=1000)
+    assert test.three_largest_sizes == private_aoc.answer(1)
+    assert test.last_connection == private_aoc.answer(2)
 
 
 def test_day09_samples():
@@ -139,12 +134,12 @@ def test_day09_samples():
     assert test.largest_rectangle_within_contour() == 24
 
 
-def test_day09():
+def test_day09(private_aoc):
     from aoc2025.day09.d09 import MovieTheater
 
-    test = MovieTheater(f"{input_folder}/aoc2025_day09.txt")
-    assert test.largest_rectangle() == 4790063600
-    assert test.largest_rectangle_within_contour() == 1516172795
+    test = MovieTheater(private_aoc.input_file)
+    assert test.largest_rectangle() == private_aoc.answer(1)
+    assert test.largest_rectangle_within_contour() == private_aoc.answer(2)
 
 
 def test_day10_samples():
@@ -155,12 +150,12 @@ def test_day10_samples():
     assert test.configure_the_joltage() == 33
 
 
-def test_day10():
+def test_day10(private_aoc):
     from aoc2025.day10.d10 import Factory
 
-    test = Factory(f"{input_folder}/aoc2025_day10.txt")
-    assert test.configure_the_indicator_lights() == 428
-    assert test.configure_the_joltage() == 16613
+    test = Factory(private_aoc.input_file)
+    assert test.configure_the_indicator_lights() == private_aoc.answer(1)
+    assert test.configure_the_joltage() == private_aoc.answer(2)
 
 
 def test_day11_samples():
@@ -172,20 +167,20 @@ def test_day11_samples():
     assert test.svr_to_out_paths_through_fft_dac() == 2
 
 
-def test_day11():
+def test_day11(private_aoc):
     from aoc2025.day11.d11 import Reactor
 
-    test = Reactor(f"{input_folder}/aoc2025_day11.txt")
-    assert test.you_to_out_paths() == 786
-    assert test.svr_to_out_paths_through_fft_dac() == 495845045016588
+    test = Reactor(private_aoc.input_file)
+    assert test.you_to_out_paths() == private_aoc.answer(1)
+    assert test.svr_to_out_paths_through_fft_dac() == private_aoc.answer(2)
 
 
 def test_day12_samples():
     pass
 
 
-def test_day12():
+def test_day12(private_aoc):
     from aoc2025.day12.d12 import ChristmasTreeFarm
 
-    test = ChristmasTreeFarm(f"{input_folder}/aoc2025_day12.txt")
-    assert test.fitable_regions() == 565
+    test = ChristmasTreeFarm(private_aoc.input_file)
+    assert test.fitable_regions() == private_aoc.answer(1)
