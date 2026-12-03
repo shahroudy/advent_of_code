@@ -152,6 +152,32 @@ def test_day09(private_aoc):
     assert puzzle.winning_score(last_marble_factor=100) == private_aoc.answer(2)
 
 
+def test_day10_samples():
+    from textwrap import dedent
+
+    from aoc2018.day10.d10 import TheStarsAlign
+
+    test = TheStarsAlign("./python/aoc2018/day10/sample1.txt")
+    assert test.align_stars() == dedent("""\
+        #...#..###
+        #...#...#.
+        #...#...#.
+        #####...#.
+        #...#...#.
+        #...#...#.
+        #...#...#.
+        #...#..###""")
+    assert test.iterations == 3
+
+
+def test_day10(private_aoc):
+    from aoc2018.day10.d10 import TheStarsAlign
+
+    puzzle = TheStarsAlign(private_aoc.input_file)
+    assert puzzle.align_stars() == "\n".join(private_aoc.answer(1))
+    assert puzzle.iterations == private_aoc.answer(2)
+
+
 def test_day13_samples():
     from aoc2018.day13.d13 import MineCartMadness
 
@@ -300,8 +326,14 @@ def test_day21(private_aoc):
     from aoc2018.day21.d21 import ChronalConversion
 
     puzzle = ChronalConversion(private_aoc.input_file)
-    assert puzzle.register_0_value_for_fewest_instructions_executed_before_halt() == private_aoc.answer(1)
-    assert puzzle.register_0_value_for_maximum_instructions_executed_before_repeating() == private_aoc.answer(2)
+    assert (
+        puzzle.register_0_value_for_fewest_instructions_executed_before_halt()
+        == private_aoc.answer(1)
+    )
+    assert (
+        puzzle.register_0_value_for_maximum_instructions_executed_before_repeating()
+        == private_aoc.answer(2)
+    )
 
 
 def test_day22_samples():

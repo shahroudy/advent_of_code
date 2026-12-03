@@ -94,6 +94,11 @@ One can `append` and `pop` elements from both ends of the deque efficiently, plu
 At first I implemented this using two dictionaries to simulate the linked list, one to keep the next pointers and one to keep the previous pointers; but the `deque` approach turned out to be much simpler and more efficient.
 
 ## Day 10: [The Stars Align](https://adventofcode.com/2018/day/10) &rarr; [Solution](./day10/d10.py)
+We have a set of points with initial positions and velocities.\
+At each iteration, the points move according to their velocities.\
+We need to determine when the points align to form a recognizable pattern.\
+My trick here was to find the number of 9-neighbor connected components. When this number drops below a certain threshold, it indicates that the points have aligned into a recognizable pattern.
+
 ## Day 11: [Chronal Charge](https://adventofcode.com/2018/day/11) &rarr; [Solution](./day11/d11.py)
 ## Day 12: [Subterranean Sustainability](https://adventofcode.com/2018/day/12) &rarr; [Solution](./day12/d12.py)
 
