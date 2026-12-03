@@ -146,17 +146,17 @@ class Point:
     def rotate_around(self, center: "Point", angle: int) -> "Point":
         cx, cy = (center.x, center.y) if isinstance(center, Point) else center
         if angle in (90, -270):
-            self.x, self.y = cx - cy + self.y, cy + cx - self.x
+            return Point(cx - cy + self.y, cy + cx - self.x)
         elif angle in (180, -180):
-            self.x, self.y = 2 * cx - self.x, 2 * cy - self.y
+            return Point(2 * cx - self.x, 2 * cy - self.y)
         elif angle in (270, -90):
-            self.x, self.y = cx + cy - self.y, cy - cx + self.x
+            return Point(cx + cy - self.y, cy - cx + self.x)
         else:
             angle_radians = math.radians(-angle)  # Negative angle because of the coordinate system
             px, py = self.x - cx, self.y - cy
             qx = cx + math.cos(angle_radians) * px - math.sin(angle_radians) * py
             qy = cy + math.sin(angle_radians) * px + math.cos(angle_radians) * py
-            self.x, self.y = qx, qy
+            return Point(qx, qy)
 
     def normalize(self) -> "Point":
         return Point(int(sign(self.x)), int(sign(self.y)))

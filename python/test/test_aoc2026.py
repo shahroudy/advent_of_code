@@ -34,3 +34,24 @@ def test_day02(private_aoc):
     test = FulminatingFarmland(private_aoc.input_file)
     assert test.robot_travel() == private_aoc.answer(1)
     assert test.max_robot_travel() == private_aoc.answer(2)
+
+
+def test_day03_samples():
+    from aoc2026.day03.d03 import FoggyForest
+
+    assert FoggyForest("./python/aoc2026/day03/sample1.txt").number_of_grid_aligned_squares() == 2
+    assert FoggyForest("./python/aoc2026/day03/sample2.txt").number_of_grid_aligned_squares() == 5
+    assert FoggyForest("./python/aoc2026/day03/sample3.txt").number_of_grid_aligned_squares() == 30
+
+    assert FoggyForest("./python/aoc2026/day03/sample4.txt").number_of_rotated_squares() == 6
+    assert FoggyForest("./python/aoc2026/day03/sample5.txt").number_of_rotated_squares() == 6
+    assert FoggyForest("./python/aoc2026/day03/sample6.txt").number_of_rotated_squares() == 5
+    assert FoggyForest("./python/aoc2026/day03/sample7.txt").number_of_rotated_squares() == 196
+
+
+def test_day03(private_aoc):
+    from aoc2026.day03.d03 import FoggyForest
+
+    test = FoggyForest(private_aoc.input_file)
+    assert test.number_of_grid_aligned_squares() == private_aoc.answer(1)
+    assert test.number_of_rotated_squares() == private_aoc.answer(2)
