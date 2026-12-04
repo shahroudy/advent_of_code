@@ -1,9 +1,9 @@
-import os
 import re
 from collections import namedtuple
 from pathlib import Path
 
 from aocd import get_data, submit
+from myutils.aoc_data import require_aoc_input_root
 
 AoCData = namedtuple("AoCData", ["year", "day", "input_file"])
 
@@ -13,10 +13,7 @@ def get_input_data(filename: str):
     day = int(re.search(r"\d+", file_parts[-2]).group(0))
     year = int(re.search(r"\d+", file_parts[-3]).group(0))
 
-    input_root = os.getenv("aoc_inputs")
-    if not input_root:
-        raise RuntimeError("aoc_inputs must point to the root Advent of Code data folder")
-
+    input_root = require_aoc_input_root()
     input_file = Path(input_root) / str(year) / f"aoc{year}_day{day:02}.txt"
     input_file.parent.mkdir(parents=True, exist_ok=True)
     if not input_file.exists() or not input_file.read_text(encoding="utf-8"):
