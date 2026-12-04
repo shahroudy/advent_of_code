@@ -55,3 +55,18 @@ def test_day03(private_aoc):
     test = FoggyForest(private_aoc.input_file)
     assert test.number_of_grid_aligned_squares() == private_aoc.answer(1)
     assert test.number_of_rotated_squares() == private_aoc.answer(2)
+
+
+def test_day04_samples():
+    from aoc2026.day04.d04 import PerilousPier
+
+    assert PerilousPier("./python/aoc2026/day04/sample1.txt").instructions_for_all_barcode() == 16
+    assert PerilousPier("./python/aoc2026/day04/sample2.txt").instructions_for_one_barcode() == 16
+
+
+def test_day04(private_aoc):
+    from aoc2026.day04.d04 import PerilousPier
+
+    test = PerilousPier(private_aoc.input_file)
+    assert test.instructions_for_all_barcode() == private_aoc.answer(1)
+    assert test.instructions_for_one_barcode() == private_aoc.answer(2)

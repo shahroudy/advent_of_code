@@ -40,3 +40,22 @@ At first, one may try to check all possible combinations of four points to see i
 However, this approach is inefficient as it has a time complexity of O(n^4) for n points.\
 By using the pairwise approach described above, we reduce the complexity to O(n^2) while still correctly identifying all squares.\
 The input size was in the order of a thousand points, making the O(n^2) approach feasible and O(n^4) approach impractical.
+
+## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) &rarr; [Solution](./day04/d04.py)
+We are given a list of barcodes, each containing a sequence of known colors and unknown ones represented by `?`.\
+A printer repeats a sequence of color instructions until it reaches the required barcode length.\
+And we need to determine the minimum length of the instruction sequence that can generate each barcode.
+
+* In part 1, we find the shortest instruction sequence for each barcode and sum their lengths.
+* In part 2, we join the input lines into one barcode and find its shortest instruction sequence.
+
+For each barcode, my solution tries instruction lengths in increasing order. It splits the barcode
+into chunks of that length and compares every pair of chunks, rejecting a length if corresponding
+known colors disagree. Unknown positions can match any color, and a final partial chunk only needs
+to match the positions it contains. The first valid length is therefore the minimum.
+
+### Optimization
+The naive approach would be to try all possible instruction lengths and check if they can generate the barcode.\
+However, this can be inefficient for long barcodes like for part 2.\
+By starting from length 1 and increasing, and by rejecting lengths as soon as a conflict is found, we minimize the number of checks needed.\
+This ensures that we find the minimum valid instruction length efficiently.
