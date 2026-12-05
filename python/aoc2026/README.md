@@ -59,3 +59,18 @@ The naive approach would be to try all possible instruction lengths and check if
 However, this can be inefficient for long barcodes like for part 2.\
 By starting from length 1 and increasing, and by rejecting lengths as soon as a conflict is found, we minimize the number of checks needed.\
 This ensures that we find the minimum valid instruction length efficiently.
+
+## Day 5: [Rhythmic Factory](https://adventofcode.com/2026/day/5) &rarr; [Solution](./day05/d05.py)
+We operate a fancy microwave display that shows digits and has some special buttons for manipulating the displayed number.\
+
+* In part 1, we need to find all the possible numbers reachable with at most three button presses.
+* In part 2, we need to find all the possible numbers reachable with the four-digit limit on the display. If the operation leads to a number exceeding four digits, it is ignored.
+
+Implementing  the solution is rather straightforward once we model the effect of each button press on the display.\
+For part 1, we can simply enumerate all sequences of up to three button presses and track the resulting numbers. \
+For part 2, we need to keep track of all reachable numbers, and expand them by applying each button while respecting the four-digit limit.
+
+### Optimization
+* The button operation can be implemented as string or int manipulation. The int approach is two times faster in practice because it avoids repeated string conversions and slicing.
+* For part 2, keeping track of newly added states separately from the existing ones prevents redundant calculations and ensures that each button is applied only to the numbers that were just reached. This speeded up the runtime ten times for me.
+* `@cache`ing the button press calls didn't provide a significant speedup in my tests, likely because the overhead of managing the cache outweighed the benefits for the typical number of calls.

@@ -44,14 +44,24 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Preserve imports used by helper methods, the sample assertions, or the `__main__` block.
 - Do not change the solution API or algorithm as part of import cleanup.
 
-## 5. Clean the day folder
+## 5. Simplify the `__main__` block
+
+- In the target solution, remove the `test_samples` helper if present. Replace its calls in the
+  `__main__` block with separate assertions for each known sample result, one part at a time,
+  following the existing commented assertion style. Do not add assertions for unknown results.
+- Remove the automatic answer-submission block from the target solution's `__main__` block;
+  print each day's puzzle result instead. Retain the existing
+  `print("Tests passed, starting with the puzzle")` line after the sample assertions. Remove any
+  trailing code that prints the current time.
+
+## 6. Clean the day folder
 
 - Inspect the day's folder for unnecessary files, such as empty text files and unused scripts.
 - Remove files only when their purpose and lack of use are clear; preserve the solution, samples,
   and any files used by tests or other code.
 - If unsure whether a file is needed, ask the user before deleting it.
 
-## 6. Document the solution
+## 7. Document the solution
 
 - Add or update the day's section in `python/aocYYYY/README.md`, following the formatting and
   placement of the other days in that year's README. Link the official puzzle title to
@@ -61,7 +71,7 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Preserve other days' content; do not duplicate an existing day section or include private
   inputs or answers.
 
-## 7. Add tests
+## 8. Add tests
 
 - Update the matching `python/test/test_aocYYYY.py`; do not create a second test module for the day.
 - Add or update exactly:
@@ -71,10 +81,14 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
     comparing part methods with `private_aoc.answer(1)` and `private_aoc.answer(2)`.
 - Use the renamed class and part methods, preserving constructor arguments and sample-specific
   parameters from the solution.
+- Both tests are mandatory. Never omit either test, add a skip condition, or treat a skipped
+  private test as passing. The full day selection must collect and pass both tests; if the private
+  fixture would skip because its data root is unavailable, stop and report that blocker rather
+  than claiming validation succeeded.
 - Do not invent sample expectations. If expected values cannot be recovered from the code or user,
   ask for them.
 
-## 8. Store accepted private answers
+## 9. Store accepted private answers
 
 - Resolve private data with `myutils.aoc_data.require_aoc_input_root`. An explicit `aoc_inputs`
   environment variable takes precedence; otherwise the helper finds a sibling
@@ -87,12 +101,16 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 
 - The helper validates the answer shape and writes
   `YYYY/aocYYYY_dayDD.json` in the private root. Never create an answer file in this public repo.
-- If no accepted answers were supplied, finish the public-repository work and run sample validation.
-  Report calculated private candidates without storing or asserting them, then ask the user to
-  confirm accepted values.
+- After writing accepted answers, verify that the expected private JSON file exists, then run the
+  full focused day test selection.
+- Calculated puzzle results are only candidates; never store them as accepted answers unless the
+  user explicitly confirms them. If answers are not supplied or confirmed, do not create an empty
+  or guessed JSON file. Finish the public-repository work and sample validation, report candidates,
+  and ask the user to confirm them. Keep the private test mandatory and clearly report that full
+  day validation remains blocked until accepted answers are confirmed and stored.
 - Never echo private input contents or the private answer file contents in the response.
 
-## 9. Validate
+## 10. Validate
 
 - Run Pylance diagnostics for all changed Python files.
 - Run the smallest relevant pytest selection from the public repository root:
@@ -101,16 +119,19 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
   pytest -q python/test/test_aocYYYY.py -k dayDD
   ```
 
+- Confirm the selection ran both `test_dayDD_samples` and `test_dayDD(private_aoc)`, both passed,
+  and neither was skipped. Missing private inputs or accepted answers are blockers, not passing or
+  skippable cases; do not report the day fully validated until resolved.
 - Run the separate data-helper tests when changing private-data discovery:
 
   ```text
   pytest -q python/test/test_aoc_data.py
   ```
 
-- Report skipped private tests or missing answers explicitly. Do not weaken assertions to turn a
-  missing private answer into a pass.
+- Report blockers explicitly. Do not weaken assertions to turn missing private data or answers into
+  a pass.
 
-## 10. Review in chat
+## 11. Review in chat
 
 End with a concise review of the finalized solution:
 

@@ -70,3 +70,19 @@ def test_day04(private_aoc):
     test = PerilousPier(private_aoc.input_file)
     assert test.instructions_for_all_barcode() == private_aoc.answer(1)
     assert test.instructions_for_one_barcode() == private_aoc.answer(2)
+
+
+def test_day05_samples():
+    from aoc2026.day05.d05 import RhythmicFactory
+
+    test = RhythmicFactory("./python/aoc2026/day05/sample1.txt")
+    assert test.sum_distinct_reachable_in_three_presses() == 4268
+    assert test.sum_reachable_numbers_with_four_digit_limit() == 35332647
+
+
+def test_day05(private_aoc):
+    from aoc2026.day05.d05 import RhythmicFactory
+
+    test = RhythmicFactory(private_aoc.input_file)
+    assert test.sum_distinct_reachable_in_three_presses() == private_aoc.answer(1)
+    assert test.sum_reachable_numbers_with_four_digit_limit() == private_aoc.answer(2)
