@@ -8,6 +8,10 @@ argument-hint: "[year day]"
 
 ## 1. Resolve the target
 
+- Work directly in the current repository checkout and the resolved private data root. Do not
+  create, switch to, or request a new worktree or isolated checkout for this workflow.
+- If the current checkout or resolved private data root cannot be written to, report the blocker
+  rather than silently using a different checkout.
 - Use the year and day supplied by the user, if any. Default an omitted year to the current
   local year.
 - If the day is omitted, use today's local day of the month only during December 1-25;

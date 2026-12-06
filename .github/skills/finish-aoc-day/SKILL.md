@@ -59,6 +59,10 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Inspect the day's folder for unnecessary files, such as empty text files and unused scripts.
 - Remove files only when their purpose and lack of use are clear; preserve the solution, samples,
   and any files used by tests or other code.
+- Treat zero-byte `sample*.txt` files as template placeholders by default. Delete them when they
+  are not referenced by the solution, tests, or other code and are not intentionally used as
+  empty-input test cases. Keep non-empty samples and any referenced or intentionally retained
+  empty-input fixtures.
 - If unsure whether a file is needed, ask the user before deleting it.
 
 ## 7. Document the solution
