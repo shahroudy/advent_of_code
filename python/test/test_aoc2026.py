@@ -86,3 +86,36 @@ def test_day05(private_aoc):
     test = RhythmicFactory(private_aoc.input_file)
     assert test.sum_distinct_reachable_in_three_presses() == private_aoc.answer(1)
     assert test.sum_reachable_numbers_with_four_digit_limit() == private_aoc.answer(2)
+
+
+def test_day06_samples():
+    from aoc2026.day06.d06 import ObscuredAirfield
+
+    sample = ObscuredAirfield("./python/aoc2026/day06/sample1.txt")
+    assert sample.middle_light_id() == 6
+    assert (
+        sample.coordinates_of_light(
+            {
+                1: (11, 20),
+                2: (10, 22),
+                3: (12, 20),
+            },
+            7,
+        )
+        == "12,22"
+    )
+
+
+def test_day06(private_aoc):
+    from aoc2026.day06.d06 import ObscuredAirfield
+
+    puzzle = ObscuredAirfield(private_aoc.input_file)
+    assert puzzle.middle_light_id() == private_aoc.answer(1)
+    assert puzzle.coordinates_of_light(
+        {
+            1: (47, 30),
+            2: (29, 59),
+            3: (56, 35),
+        },
+        2026,
+    ) == private_aoc.answer(2)

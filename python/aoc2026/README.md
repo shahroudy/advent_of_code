@@ -74,3 +74,21 @@ For part 2, we need to keep track of all reachable numbers, and expand them by a
 * The button operation can be implemented as string or int manipulation. The int approach is two times faster in practice because it avoids repeated string conversions and slicing.
 * For part 2, keeping track of newly added states separately from the existing ones prevents redundant calculations and ensures that each button is applied only to the numbers that were just reached. This speeded up the runtime ten times for me.
 * `@cache`ing the button press calls didn't provide a significant speedup in my tests, likely because the overhead of managing the cache outweighed the benefits for the typical number of calls.
+
+## Day 6: [Obscured Airfield](https://adventofcode.com/2026/day/6) &rarr; [Solution](./day06/d06.py)
+The airfield lights form a square grid, represented in the input as an undirected graph.
+* In part 1, we find the ID of the light in the center of the grid.
+* In part 2, we determine the coordinates of a specified light, given the coordinates of three other lights.
+
+After a quick analysis of the input graph, it becomes clear that the input describes a complete square grid, similar to the provided example.
+
+For part 1, my solution starts at lights with only two connections (the grid corners),
+and iteratively explores new lights connected to them, till we reach the very last iteration
+which eventually identifies the light farthest from any corner.
+
+For part 2, I first computed the distances of all the lights from the 3 known lights with given coordinates.\
+The idea is: for every other light, I know the Manhattan distances to the 3 known lights (from the distances computed earlier), and a candidate location must satisfy these distance constraints.\
+But at first, for most of the lights, there are more than one candidate locations that satisfy the distance constraints.\
+This way, I traversed the graph, around all the newly discovered lights (starting with the known 3),
+and for every neighbor of these lights, I checked if there was a unique grid coordinate that satisfied the Manhattan distance constraints with all three known lights.\
+If such a coordinate existed, I assigned it to the neighbor, and continued the process iteratively until the requested light was found.
