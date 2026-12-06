@@ -86,15 +86,6 @@ def process_int_list(text: str, accepted_signs="+-"):
     return [list(map(int, re.findall(int_regex(accepted_signs), line))) for line in lines]
 
 
-def process_int_int_dict(text: str, accepted_signs="+-"):
-    lines = text.splitlines()
-    inp = {}
-    for line in lines:
-        parts = list(map(int, re.findall(int_regex(accepted_signs), line)))
-        inp[parts[0]] = parts[1:]
-    return inp
-
-
 def process_int_list_dict(text: str, accepted_signs="+-"):
     lines = text.splitlines()
     inp = {}
@@ -128,6 +119,34 @@ def read_points_per_line(text: str, accepted_signs="+-"):
             case _:
                 raise ValueError("Unsupported number of coordinates in line")
     return points
+
+
+def read_directed_graph_of_regex(pattern: str, text: str):
+    graph = {}
+    values = find_all_per_line_re(pattern, text)
+    for nodes in values:
+        graph[nodes[0]] = set(nodes[1:])
+    return graph
+
+
+def read_undirected_graph_of_regex(pattern: str, text: str):
+    undirected_graph = read_directed_graph_of_regex(pattern=pattern, text=text)
+    graph = defaultdict(set)
+    for node, neighbors in undirected_graph.items():
+        for neighbor in neighbors:
+            graph[int(node)].add(int(neighbor))
+            graph[int(neighbor)].add(int(node))
+    return dict(graph)
+
+
+def read_directed_graph_of_ints(text: str, accepted_signs="+-"):
+    regex = int_regex(accepted_signs)
+    return read_directed_graph_of_regex(pattern=regex, text=text)
+
+
+def read_undirected_graph_of_ints(text: str, accepted_signs="+-"):
+    regex = int_regex(accepted_signs)
+    return read_undirected_graph_of_regex(pattern=regex, text=text)
 
 
 def print_with_color(text, text_color="#FFFFFF", back_color="#000000", end="\n"):

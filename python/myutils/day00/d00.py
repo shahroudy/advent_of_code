@@ -69,9 +69,10 @@ from myutils.utils import (
     multiply,
     print_with_color,
     process,
-    process_int_int_dict,
     process_int_list,
     process_int_list_dict,
+    read_directed_graph_of_ints,
+    read_directed_graph_of_regex,
     read_int_line_groups,
     read_ints,
     read_line_groups,
@@ -81,6 +82,8 @@ from myutils.utils import (
     read_plain_map,
     read_points_per_line,
     read_ranges,
+    read_undirected_graph_of_ints,
+    read_undirected_graph_of_regex,
     recursive_split,
     save_image,
 )
@@ -166,13 +169,17 @@ class Puzzle:
         # self.inp = read_line_groups(text=self.input_text)
         # self.inp = read_int_line_groups(text=self.input_text, accepted_signs="+-")
         # self.inp = process_int_list(text=self.input_text, accepted_signs="+-")
-        # self.inp = process_int_int_dict(text=self.input_text, accepted_signs="+-")
         # self.inp = process_int_list_dict(text=self.input_text, accepted_signs="+-")
         # self.inp = read_points_per_line(self.input_text, accepted_signs="+-")
         # self.inp, self.rows, self.cols = read_plain_map(self.input_text)
         # self.inp, self.rows, self.cols = read_map_of_digits(self.input_text)
         # self.inp, self.rows, self.cols = read_map_dict_of_sets_of_points(self.input_text)
         # self.inp, self.planes, self.rows, self.cols = read_map_dict_of_sets_of_3D_points(self.input_text)
+
+        # self.inp = read_undirected_graph_of_ints(text=self.input_text, accepted_signs="+-")
+        # self.inp = read_directed_graph_of_ints(text=self.input_text, accepted_signs="+-")
+        # self.inp = read_directed_graph_of_regex(pattern=r"(\w+)", text=self.input_text)
+        # self.inp = read_undirected_graph_of_regex(pattern=r"(\w+)", text=self.input_text)
 
         # first, second = self.input_text.split("\n\n")
         # self.ranges = read_ranges(text=first, range_sep="\n", bounds_sep="-", end_inclusive=True)
