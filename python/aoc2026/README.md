@@ -100,5 +100,11 @@ The instructions describe locations using fixed coordinates, offsets from other 
 
 The solution creates a system of equations independently for the x- and y-coordinates. Fixed locations become constants, offsets become addition equations, and midpoint instructions become linear equations. SymPy solves each system, and the requested locations are assembled from the resulting coordinate values.
 
+### Bugs & Issues
+Not all the variables are "determined" immediately using their direct description.\
+Some require propagation through the system of equations to be resolved.\
+Some are appearing multiple times in the left side of the equations.\
+Some do not show up in the left side, but multiple times on the right side of the equations.
+
 ### Optimization
 * TODO: The equations can form a graph of dependencies and some nodes in the graph are duplicates or can be derived from others. By analyzing this graph, we might reduce the number of equations to solve, potentially improving performance.
