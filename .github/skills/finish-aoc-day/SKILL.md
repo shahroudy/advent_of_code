@@ -8,6 +8,11 @@ argument-hint: "[year day] [accepted answers as a JSON array]"
 
 Complete the full post-solution workflow without rewriting the algorithm unless the user asks.
 
+Use the repository-root `.venv` for every Python command: `.venv\Scripts\python.exe` on
+Windows or `.venv/bin/python` on POSIX. Run pip only as `<repo-venv-python> -m pip`; never use
+global `python`, `python3`, or `pip`. If the repository `.venv` is missing or unusable, report the
+blocker rather than falling back to a global interpreter.
+
 ## 1. Resolve the target
 
 - Parse the year and two-digit day from the invocation, for example `2026 04`.
@@ -35,13 +40,18 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Find and update affected references, including imports, tests, sample assertions, and the
   `__main__` block. Preserve constructor arguments, sample-specific parameters, return values,
   and the working algorithm. Do not rename unrelated helpers.
+- Remove unused template scaffolding, such as generic search classes, placeholder methods, or
+  commented-out alternative implementations, when Pylance references or repository-wide searches
+  confirm they are unused by the solution, tests, and other modules. Do not retain dead scaffolding
+  merely because it was present in the template; preserve helpers used by the working solution.
 - This naming step intentionally changes the solution API; do not make unrelated API changes.
 
 ## 4. Clean imports
 
 - Use the Pylance `source.unusedImports` refactoring on the target Python file when available.
 - Remove wildcard or duplicate imports only when symbol usage proves they are unnecessary.
-- Preserve imports used by helper methods, the sample assertions, or the `__main__` block.
+- After removing verified-unused scaffolding, clean imports and preserve those still used by the
+  solution, sample assertions, or the `__main__` block.
 - Do not change the solution API or algorithm as part of import cleanup.
 
 ## 5. Simplify the `__main__` block
@@ -59,6 +69,9 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Inspect the day's folder for unnecessary files, such as empty text files and unused scripts.
 - Remove files only when their purpose and lack of use are clear; preserve the solution, samples,
   and any files used by tests or other code.
+- Compare `dDDd.py` with the original `python/myutils/day00/d00d.py` template. If it is identical
+  and unreferenced, remove it as an unused template script. Do not treat modified scripts or
+  experimental copies as duplicates without verifying their contents and purpose.
 - Treat zero-byte `sample*.txt` files as template placeholders by default. Delete them when they
   are not referenced by the solution, tests, or other code and are not intentionally used as
   empty-input test cases. Keep non-empty samples and any referenced or intentionally retained
@@ -100,7 +113,7 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - When the user supplied accepted answers, run:
 
   ```text
-  <workspace-python> .github/skills/finish-aoc-day/scripts/store_answers.py YEAR DAY '[JSON ARRAY]'
+  <repo-venv-python> .github/skills/finish-aoc-day/scripts/store_answers.py YEAR DAY '[JSON ARRAY]'
   ```
 
 - The helper validates the answer shape and writes
@@ -120,7 +133,7 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Run the smallest relevant pytest selection from the public repository root:
 
   ```text
-  pytest -q python/test/test_aocYYYY.py -k dayDD
+  <repo-venv-python> -m pytest -q python/test/test_aocYYYY.py -k dayDD
   ```
 
 - Confirm the selection ran both `test_dayDD_samples` and `test_dayDD(private_aoc)`, both passed,
@@ -129,7 +142,7 @@ Complete the full post-solution workflow without rewriting the algorithm unless 
 - Run the separate data-helper tests when changing private-data discovery:
 
   ```text
-  pytest -q python/test/test_aoc_data.py
+  <repo-venv-python> -m pytest -q python/test/test_aoc_data.py
   ```
 
 - Report blockers explicitly. Do not weaken assertions to turn missing private data or answers into

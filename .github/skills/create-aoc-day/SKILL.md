@@ -6,6 +6,11 @@ argument-hint: "[year day]"
 
 # Create an Advent of Code day
 
+Use the repository-root `.venv` for every Python command: `.venv\Scripts\python.exe` on
+Windows or `.venv/bin/python` on POSIX. Run pip only as `<repo-venv-python> -m pip`; never use
+global `python`, `python3`, or `pip`. If the repository `.venv` is missing or unusable, report the
+blocker rather than falling back to a global interpreter.
+
 ## 1. Resolve the target
 
 - Work directly in the current repository checkout and the resolved private data root. Do not
