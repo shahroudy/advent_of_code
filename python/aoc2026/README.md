@@ -92,3 +92,13 @@ But at first, for most of the lights, there are more than one candidate location
 This way, I traversed the graph, around all the newly discovered lights (starting with the known 3),
 and for every neighbor of these lights, I checked if there was a unique grid coordinate that satisfied the Manhattan distance constraints with all three known lights.\
 If such a coordinate existed, I assigned it to the neighbor, and continued the process iteratively until the requested light was found.
+
+## Day 7: [Lava Flows](https://adventofcode.com/2026/day/7) &rarr; [Solution](./day07/d07.py)
+The instructions describe locations using fixed coordinates, offsets from other locations, and midpoints between pairs.
+* In part 1, we find the coordinates of the `SHOVEL` location.
+* In part 2, we find the coordinates of location `X`.
+
+The solution creates a system of equations independently for the x- and y-coordinates. Fixed locations become constants, offsets become addition equations, and midpoint instructions become linear equations. SymPy solves each system, and the requested locations are assembled from the resulting coordinate values.
+
+### Optimization
+* TODO: The equations can form a graph of dependencies and some nodes in the graph are duplicates or can be derived from others. By analyzing this graph, we might reduce the number of equations to solve, potentially improving performance.

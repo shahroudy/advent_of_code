@@ -119,3 +119,18 @@ def test_day06(private_aoc):
         },
         2026,
     ) == private_aoc.answer(2)
+
+
+def test_day07_samples():
+    from aoc2026.day07.d07 import LavaFlows
+
+    sample = LavaFlows("./python/aoc2026/day07/sample1.txt")
+    assert sample.shovel_coordinates() == "10185,13797"
+
+
+def test_day07(private_aoc):
+    from aoc2026.day07.d07 import LavaFlows
+
+    puzzle = LavaFlows(private_aoc.input_file)
+    assert puzzle.shovel_coordinates() == private_aoc.answer(1)
+    assert puzzle.x_coordinates() == private_aoc.answer(2)
