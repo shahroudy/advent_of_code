@@ -108,3 +108,17 @@ Some do not show up in the left side, but multiple times on the right side of th
 
 ### Optimization
 * TODO: The equations can form a graph of dependencies and some nodes in the graph are duplicates or can be derived from others. By analyzing this graph, we might reduce the number of equations to solve, potentially improving performance.
+
+## Day 8: [Word Pass](https://adventofcode.com/2026/day/8) &rarr; [Solution](./day08/d08.py)
+A short string is iteratively extended by appending the substring of indices `[step-1 : 2*step-1)]` in reversed order, to the end of the string.\
+* In part 1, we extract the password at the configured starting position.
+* In part 2, we extract the same-length password after shifting that starting position by 100 trillion letters.
+
+The ad-hoc implementation of building the string works for part 1, but it was no surprise that it should not be feasible for part 2 due to the enormous size of the expanded string.\
+
+### Optimization
+My solution avoids constructing the enormous expanded string.\
+Instead, for every requested password character, the solution determines which expansion step generated it and traces it back to the seed string without ever constructing the full expanded string.\
+Apparently, the the expansion at each step `n` is of size `n`, so the full expanded string, after step `n`, is of length: `len(seed) + n * (n + 1) // 2`.\
+This way, we can use a binary search to efficiently determine which expansion step generated a requested index, without constructing the full expanded string.\
+Then we can simply find the index of the requested character within the substring generated at that expansion step and recursively trace it back to the seed string.

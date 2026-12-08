@@ -134,3 +134,19 @@ def test_day07(private_aoc):
     puzzle = LavaFlows(private_aoc.input_file)
     assert puzzle.shovel_coordinates() == private_aoc.answer(1)
     assert puzzle.x_coordinates() == private_aoc.answer(2)
+
+
+def test_day08_samples():
+    from aoc2026.day08.d08 import WordPass
+
+    sample = WordPass("./python/aoc2026/day08/sample1.txt")
+    assert sample.password() == "dceacbed"
+    assert sample.password(100_000_000_000_000) == "edebcaac"
+
+
+def test_day08(private_aoc):
+    from aoc2026.day08.d08 import WordPass
+
+    puzzle = WordPass(private_aoc.input_file)
+    assert puzzle.password() == private_aoc.answer(1)
+    assert puzzle.password(100_000_000_000_000) == private_aoc.answer(2)
