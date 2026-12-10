@@ -144,8 +144,8 @@ class MapSearch(Search_Dijkstra):
                     continue
             yield self.State(n, steps + 1, cost + 1)
 
-    def state_core(self, state):
-        return state.point
+    # def state_core(self, state):
+    #     return state.point
 
     # def cost(self, state): # implement here if it's not just state.cost
     #     raise NotImplementedError

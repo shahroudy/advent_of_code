@@ -51,7 +51,7 @@ class Search:
         Returns:
             The immutable core state.
         """
-        raise NotImplementedError
+        return state[0]
 
 
 class Search_BFS(Search):

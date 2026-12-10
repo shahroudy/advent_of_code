@@ -122,3 +122,16 @@ Instead, for every requested password character, the solution determines which e
 Apparently, the the expansion at each step `n` is of size `n`, so the full expanded string, after step `n`, is of length: `len(seed) + n * (n + 1) // 2`.\
 This way, we can use a binary search to efficiently determine which expansion step generated a requested index, without constructing the full expanded string.\
 Then we can simply find the index of the requested character within the substring generated at that expansion step and recursively trace it back to the seed string.
+
+## Day 10: [Icy Expanse](https://adventofcode.com/2026/day/10) &rarr; [Solution](./day10/d10.py)
+The map is split into separate regions; each region is a map of characters showing walls, robots, shelters, and walkable paths.\
+* In part 1, we need to find minimum moves needed by robots to reach shelters.
+* In part 2, each move command gets broadcast to all robots simultaneously, and we need to find the minimum number of commands to get all the robots onto distinct shelters, at the same time.
+
+At first glance, both parts need an A* search approach to navigate the map efficiently.\
+But all the sample and real inputs are in a form that a shortest path to any shelter will give us the answer!\
+This way, one needs to BFS/Dijkstra from all the shelters to find the shortest path to any shelter from all the walkable points in the map.\
+Having such distances, one needs to sum up the minimum distance values for all robots to reach a shelter in part 1.
+
+But part 2, as expected, needs a A* search over possible command sequences to coordinate all robots simultaneously onto distinct shelters.\
+The calculated shortest paths (from all shelters to all walkable points) that we calculated in part 1 can serve as a very effective heuristic for the A* search in part 2, guiding the search towards efficient coordination of robots onto distinct shelters.

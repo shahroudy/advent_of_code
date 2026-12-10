@@ -150,3 +150,26 @@ def test_day08(private_aoc):
     puzzle = WordPass(private_aoc.input_file)
     assert puzzle.password() == private_aoc.answer(1)
     assert puzzle.password(100_000_000_000_000) == private_aoc.answer(2)
+
+
+def test_day10_samples():
+    from aoc2026.day10.d10 import IcyExpanse
+
+    expected_results = [
+        ("sample1.txt", 28, 21),
+        ("sample2.txt", 36, 16),
+        ("sample3.txt", 48, 34),
+        ("sample4.txt", 48384, 21 * 16 * 34),
+    ]
+    for sample_file, part1, part2 in expected_results:
+        puzzle = IcyExpanse(f"./python/aoc2026/day10/{sample_file}")
+        assert puzzle.product_of_minimum_individual_moves() == part1
+        assert puzzle.product_of_minimum_broadcast_instructions() == part2
+
+
+def test_day10(private_aoc):
+    from aoc2026.day10.d10 import IcyExpanse
+
+    puzzle = IcyExpanse(private_aoc.input_file)
+    assert puzzle.product_of_minimum_individual_moves() == private_aoc.answer(1)
+    assert puzzle.product_of_minimum_broadcast_instructions() == private_aoc.answer(2)
