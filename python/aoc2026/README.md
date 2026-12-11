@@ -135,3 +135,28 @@ Having such distances, one needs to sum up the minimum distance values for all r
 
 But part 2, as expected, needs a A* search over possible command sequences to coordinate all robots simultaneously onto distinct shelters.\
 The calculated shortest paths (from all shelters to all walkable points) that we calculated in part 1 can serve as a very effective heuristic for the A* search in part 2, guiding the search towards efficient coordination of robots onto distinct shelters.
+
+## Day 11: [Sprawling Warehouse](https://adventofcode.com/2026/day/11) &rarr; [Solution](./day11/d11.py)
+We have an input program consisting of a set of instructions, each is either:
+* Addition a constant to the accumulator
+* Subtraction of the accumulator from a constant
+And each of such instruction may also have a condition, either:
+* If the accumulator is greater than a reference value
+* If the accumulator is less than a reference value
+
+In part 1, we start with `acc = 2026` and apply the instructions sequentially, respecting their conditions.\
+Which is rather straightforward.
+
+But in part 2, we have the output of the program (`acc = 2026`) and need to determine the possible input values that could have produced this output.
+
+Considering the nature of the instructions, each output value may correspond to a range of possible input values.\
+This way, the output of the previous instruction can be a range, therefore its input can be multiple ranges!\
+
+**This implies that my `ExRange` class is necessary to handle multiple ranges of possible input values and handle themefficiently.**
+
+**One important point to notice is that the conditional instructions can make the same output from two different ranges of input values, considering the cases when the condition is met or not.**
+
+### Optimization
+My implementation of the `ExRange` class sorts and merges all overlapping or contiguous ranges, after each step of `add`ing a new range, ensuring that the representation remains compact and efficient.\
+This makes it inefficient if one needs to add a large number of ranges sequentially, as each addition triggers a sort and merge operation.\
+**To make it efficient, I needed to keep all the ranges in a list instead (of adding them one by one), and merge them once after having all of them collected, by instantiate the `ExRange` object from the list of ranges.**

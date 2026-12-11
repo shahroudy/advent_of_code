@@ -99,9 +99,10 @@ class ExRange:
                 merged_ranges.append(r)
         self.ranges = merged_ranges
 
-    def add(self, *args):
+    def add(self, *args, merge=True):
         self.ranges.extend(ExRange(*args).ranges)
-        self._merge_ranges()
+        if merge:
+            self._merge_ranges()
 
     def __add__(self, *args):
         new_range = ExRange(self)

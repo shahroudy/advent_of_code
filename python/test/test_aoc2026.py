@@ -173,3 +173,19 @@ def test_day10(private_aoc):
     puzzle = IcyExpanse(private_aoc.input_file)
     assert puzzle.product_of_minimum_individual_moves() == private_aoc.answer(1)
     assert puzzle.product_of_minimum_broadcast_instructions() == private_aoc.answer(2)
+
+
+def test_day11_samples():
+    from aoc2026.day11.d11 import SprawlingWarehouse
+
+    puzzle = SprawlingWarehouse("./python/aoc2026/day11/sample1.txt")
+    assert puzzle.location_id_for_item_2026() == 3545
+    assert puzzle.count_items_at_location_2026() == 40
+
+
+def test_day11(private_aoc):
+    from aoc2026.day11.d11 import SprawlingWarehouse
+
+    puzzle = SprawlingWarehouse(private_aoc.input_file)
+    assert puzzle.location_id_for_item_2026() == private_aoc.answer(1)
+    assert puzzle.count_items_at_location_2026() == private_aoc.answer(2)
